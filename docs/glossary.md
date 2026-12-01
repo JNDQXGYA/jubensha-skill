@@ -1,26 +1,63 @@
-# Glossary（术语表）
+# Glossary
 
-> 目标 ≥40 词条；新增词条须与本表风格一致（中文术语 + 英文对照 + 一句定义）。字段名以 `skill/references/canonical-facts-schema.md` 为唯一事实源。
+> Owner: R1. Target: ≥40 entries; new entries must follow the same format (term — one-sentence definition). Field names for canonical facts are governed solely by `skill/references/canonical-facts-schema.md` (P2); this glossary governs prose terminology across the report and the Skill.
 
-## 核心机制
-- **Canonical facts（正典事实）**：在生成任何成文段落前冻结的故事事实集，全 Skill 唯一事实源。
-- **知情边界（knowledge boundary）**：某角色"知道 / 不知道 / 可推理出"的信息边界。
-- **线索归属（clue ownership）**：每条线索"何时可得、谁可得"的分配记录。
-- **Red herring（红鲱鱼）**：与真相逻辑兼容的误导性线索，允许存在，但不得依赖玩家不可得信息。
-- **DM（主持人）**：非玩家角色，掌握全部信息，负责推进流程、投放线索、判定结局。
-- **个人目标（personal objective）**：每角色 ≥1 个，结局判定按目标达成向量执行。
-- **结局树（ending tree）**：真相唯一，后果随玩家选择/结盟/指控分支变化。
-- **Central truth（核心真相）**：唯一且可被玩家通过线索推理得到的事实。
+## Core Mechanics
 
-## 评分/流程术语
-- **Anchor（锚点）**：报告章节固定 ID `q1…q7 / a1…a4 / b1…b6`。
-- **接口冻结（interface freeze）**：D3 后路径/schema/字段/锚点锁定。
-- **文件所有权（file ownership）**：每人只写名下文件，合并=整体拷贝装配。
-- **Unseen input（不可见输入）**：教学团队用同主题、不同字段复跑 Skill 的测试输入。
-- **失败案例（failure case）**：Q6 必须保留并分析的问题输出，禁止删除。
-- **五段式失败分析**：输入 → 现象 → 根因 → 改动 → 复验。
+- **Canonical facts** — the frozen set of story facts (truth, motive, method, timeline, locations, knowledge boundaries, clue ownership) established before any prose is generated; the single source of truth for all documents.
+- **Central truth** — the one, unique fact (or tightly connected fact set) that players can logically reconstruct from available clues.
+- **Knowledge boundary** — the rule stating what a given character *knows*, *does not know*, and *can reasonably infer*.
+- **Clue ownership** — the record of when each clue becomes available and which character(s) can access it.
+- **Red herring** — a misleading clue that remains logically compatible with the true solution; allowed, but must never be resolvable only with inaccessible information.
+- **Deliberate lie** — misinformation a character intentionally states, designed as a lie and recorded as such in the fact table (distinct from accidental contradiction).
+- **Unreliable testimony** — a statement that is wrong or incomplete without intent to deceive (misunderstanding, faulty memory).
+- **DM (game master / host)** — a non-player role holding complete information, who paces stages, releases clues, adjudicates branches, and determines the ending.
+- **Personal objective** — at least one per player character; the ending is judged per character by an objective-achievement vector.
+- **Conflicting objectives** — objectives whose success conditions cannot all be satisfied simultaneously; a primary source of player tension.
+- **Ending tree** — the fixed truth plus branching consequences (alliances, accusations, revealed/concealed information) that select among multiple endings.
+- **Story branch** — a divergence point in the ending tree triggered by player decisions or DM adjudication.
+- **Winner determination rule** — the DM-facing rule deciding which story ending occurred, which objectives were achieved, and which player(s) succeeded.
+- **Accusation phase** — the endgame stage in which players name a suspect and defend their reasoning.
+- **Staged revelation** — the deliberate scheduling of when each piece of information enters play.
+- **Information asymmetry** — the design state in which different players hold different, partial information.
+- **False assumption** — a plausible but wrong interpretation the game invites, later overturned by evidence.
+- **Twist** — a late reinterpretation of earlier facts; legitimate only if supported by clues released earlier.
 
-## 主题映射（Set 9）
-- **Running track（跑道）**：承载时间线/圈次节奏与不在场证明校验。
-- **Star chart（星图）**：承载线索系统（坐标/密码/位置编码）。
-- **Forgiveness（宽恕）**：承载动机与核心情感冲突。
+## Workflow and Consistency
+
+- **Fact-first generation** — the Skill's stage order: freeze canonical facts before writing any dependent text.
+- **Canonical timeline** — the authoritative event ordering against which all scenes and alibis are checked.
+- **Consistency-checking stage** — the mandatory final generation pass with an explicit checklist (not a vague "be consistent" instruction).
+- **Cross-document check** — verifying character booklets against the host guide and the final solution.
+- **Solvability check** — verifying every essential clue is obtainable and the solution follows from obtainable clues alone.
+- **Repair procedure** — the defined action when a contradiction is found: record it, fix the canonical fact source, regenerate the affected downstream text.
+- **Contradiction** — any mismatch in timing, location, relationship, knowledge, or clue description across documents.
+- **Interface freeze** — the D2 milestone after which paths, schema fields, anchors, and contract fields may change only via issue + R1 approval.
+- **File ownership** — each member writes only their own listed files; merging is copy-assembly by R8.
+
+## Scoring and Deliverables
+
+- **Q1–Q7** — the seven fixed report questions (design philosophy, fun, concept, workflow, consistency, evaluation, usage guide).
+- **Anchor** — a stable section ID (`q1…q7`, `a1…a4`, `b1…b6`) used by R8 to assemble the report.
+- **Unseen input** — the teaching team's second-run input: same theme set, other supported fields changed; used to test generalization (component C).
+- **Failure case** — a generated output containing a noticeable problem; Q6 must keep and analyze at least one.
+- **Five-part failure analysis** — input → symptom → root cause → fix → re-test result.
+- **Rubric** — the B1–B6 scoring criteria converted into a per-item measurable scale.
+- **Compliance (component D)** — the 5-mark technical check: permitted files only, no executables, no external dependencies, complete final input and game.
+- **Submitted game (component B)** — the game generated by the final Skill from `final/input.md`; manual content edits are prohibited (formatting/file-splitting allowed).
+- **Regeneration check** — the teaching team's re-running of a sample of submitted Skills to detect manual edits in the submitted game.
+
+## Input Contract
+
+- **Input contract** — the documented set of fields the Skill accepts, with required/optional status, accepted values, and default behaviour.
+- **Default behaviour** — what the Skill does when an optional field is missing.
+- **Forbidden elements** — user-specified content the Skill must exclude from the game.
+- **Special requirements** — free-text user constraints the Skill must honour within the contract.
+
+## Theme Mapping (Set 9)
+
+- **Running track** — carries the timeline: laps, pacing, and alibi verification.
+- **Star chart** — carries the clue system: coordinates, codes, and position-based evidence.
+- **Forgiveness** — carries the motive layer: the core emotional conflict and reconciliation arc.
+- **Structural role** — a theme usage that affects plot, mechanism, motive, timeline, clue system, relationships, secrets, or the final solution (≥2 of 3 required).
+- **Decorative use** — mentioning a theme item without structural effect; explicitly insufficient.

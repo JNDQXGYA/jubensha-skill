@@ -1,48 +1,75 @@
-# DECISIONS — 中央决策记录（唯一事实源）
+# DECISIONS — Central Decision Register (Single Source of Truth)
 
-> 本文档在 D0 由 R1 主持收敛定稿，阶段 1 结束后冻结。任何变更须 issue → R1 批准 → 追加到文末"变更记录"。
+> Owner: R1 (Architect). Ratified at D0; **interface freeze** takes effect at the end of Stage 1 (file paths, schema field names, anchors `q1…q7 / a1…a4 / b1…b6`, input contract fields). After the freeze, any change requires an issue → R1 approval → an entry in the Change Log at the bottom of this file.
 
-## D-1 主题套装
-- **选定：Set 9 — Running Track / Star Chart / Forgiveness**
-- 备选（仅全组多数否决时启用）：Set 12 — Transfer Student / Pendulum / An Apology Owed
-- 理由（D0 宣读）：三词分别天然映射 timeline（跑道/圈次）、clue system（星图=坐标/密码）、motive（宽恕=核心冲突），结构性作用 ≥2 自动满足；无超自然、公平性高、对 ≤70B 模型友好。
+## D-1 Theme Set
 
-## D-2 设计哲学三条铁律
-1. **事实先行**：先冻结 canonical facts（真相/动机/手法/时间线/地点/知情边界/线索归属），后写任何成文段落。
-2. **知情边界矩阵驱动角色册**：每角色强制填写"知道 / 不知道 / 可推理出"三列。
-3. **可解性内建**：每条关键线索标注"何时可得、谁可得、支撑哪个结论、可靠/误导/故意虚假"；最终解答不得依赖玩家不可得信息。
+- **Selected: Set 9 — Running Track / Star Chart / Forgiveness**
+- Backup (used only if the whole group overrules Set 9 by majority): Set 12 — Transfer Student / Pendulum / An Apology Owed.
+- Rationale: the three items map naturally onto three different scoring surfaces — Running Track → timeline / lap pacing / alibi checking; Star Chart → clue system (coordinates, codes, position encoding); Forgiveness → motive and core emotional conflict. At least two structural roles are therefore satisfied by construction; the game needs no supernatural elements, keeps fairness high, and is friendly to a ≤70B general-purpose LLM.
+
+## D-2 Three Iron Rules of the Skill Design
+
+1. **Facts first.** Canonical facts (central truth, motive, method/mechanism, timeline, incident time & location, knowledge boundaries, clue ownership) are frozen *before* any prose is written. All later documents cite these facts.
+2. **Knowledge-boundary matrix drives character booklets.** For every character, three mandatory columns: *Knows / Does not know / Can reasonably infer*.
+3. **Solvability is built in.** Every important clue records: when it becomes available, who can access it, which conclusion it supports, and whether it is reliable, incomplete, misleading, or deliberately false. The final solution must never depend on information players cannot obtain.
 
 ## D-3 Input Contract
-教学团队只测文档声称支持的字段，且可改其中任意字段 → 必填从简、可选带稳健默认。
 
-| 字段 | 必填 | 取值 | 缺省行为 |
+The teaching team only tests fields the documentation claims to support, and may change any supported field. Therefore: few required fields, robust defaults for everything else.
+
+| Field | Required | Accepted values | Default when missing |
 |---|---|---|---|
-| theme_items | 是 | 固定三词（Set 9） | 恒定 |
-| players | 是 | 4 / 5 / 6 | 无（必填） |
-| setting | 否 | 自由文本 | 当代中国寄宿制高中 |
-| genre | 否 | 自由文本 | 校园悬疑 |
-| tone | 否 | 自由文本 | 克制、偏情感悬疑 |
-| difficulty | 否 | easy / medium / hard | medium |
-| supernatural | 否 | true / false | false |
-| playtime_minutes | 否 | 整数 | 150 |
-| forbidden_elements | 否 | 自由文本列表 | 无 |
-| special_requirements | 否 | 自由文本 | 无 |
+| `theme_items` | yes | the three fixed items of Set 9 | constant |
+| `players` | yes | 4 / 5 / 6 | none (must be provided) |
+| `setting` | no | free text | a contemporary Chinese boarding high school |
+| `genre` | no | free text | campus mystery |
+| `tone` | no | free text | restrained, emotional-suspense |
+| `difficulty` | no | `easy` / `medium` / `hard` | `medium` |
+| `supernatural` | no | `true` / `false` | `false` |
+| `playtime_minutes` | no | integer | 150 |
+| `forbidden_elements` | no | list of free-text items | none |
+| `special_requirements` | no | free text | none |
 
-## D-4 技术栈
-- 交付物为纯 Markdown（GFM 方言）；无编程语言/运行时依赖。
-- 内部辅助脚本仅放 `tools/`，禁止进入提交包。
-- 如需转 docx：统一 `pandoc ≥ 3`。
-- 图片：Skill 与报告内一律禁用图片，改用文字描述（合规 + 纯文本 LLM 可用）。
+## D-4 Technology Stack
 
-## D-5 命名与锚点
-- 文件名：kebab-case；Markdown 标题从 `##` 起（`#` 预留给 R8 汇编）。
-- 报告锚点：`q1…q7`、`a1…a4`、`b1…b6`；R8 只按锚点汇编。
-- Git tag：`v0.1-skill`（D3 起点）、`v1.0-skill`（最终生成所用）、`final-submission`（D5）。
+- Deliverables are pure Markdown (GFM dialect). No programming-language runtime, no packages, no executable components anywhere in the submission.
+- Auxiliary scripts, if any, live only in `tools/` and **never enter the submission package**; the Skill directory must not depend on them.
+- DOCX export (if required): `pandoc >= 3` only.
+- Images: prohibited in both the Skill and the report; use text descriptions instead (compliance + usable by a text-only LLM).
 
-## D-6 待确认项（D0 必须落定）
-- [ ] 课程关于 AI 辅助写作与披露的政策（确认后在此记录）
-- [ ] 报告最终格式（md / docx）与字数口径
-- [ ] 运行 Skill 所用的具体通用 LLM（记录型号，便于复现；须为 ≤70B 指令模型）
+## D-5 Naming, Anchors, and Versions
 
-## 变更记录
-（接口冻结后在此追加，格式：日期 / 提出人 / 变更 / 批准人 / 受影响文件）
+- File names: kebab-case. Markdown headings start at `##` (`#` reserved for R8's assembled report).
+- Report anchors: `q1…q7`, `a1…a4`, `b1…b6`. R8 assembles strictly by anchor.
+- Git tags: `v0.1-skill` (Stage D3 start), `v1.0-skill` (used for the final generation), `final-submission` (D5).
+
+## D-6 Items Resolved (previously pending)
+
+- **AI-assistance policy (recorded default; revise only if the course states otherwise):** all text inside `skill/` is written and owned by the group; AI tools may assist with brainstorming and evaluation drafting, but every submitted sentence is human-reviewed and owned by the group; a short disclosure appendix is added to the report.
+- **Report format:** Markdown master (`report/main.md`); export to DOCX via `pandoc >= 3` at submission time if the course portal requires it. Word count 2,500–4,000 (excluding the generated game), counted on the Markdown master.
+- **Reference model for running the Skill:** primary `Llama-3.3-70B-Instruct` (≤70B general-purpose instruction model); fallback `Qwen2.5-32B-Instruct`. Every run logs the exact model name in `runs/log-*.md`; the Skill itself must remain model-agnostic.
+
+## D-7 Directory Structure and File Ownership
+
+| Path | Owner | Content |
+|---|---|---|
+| `DECISIONS.md`, `docs/glossary.md`, `docs/compliance-checklist.md` | R1 | this register; ≥40-term glossary; D-section compliance checklist |
+| `skill/SKILL.md` | P1 | Q1 design philosophy + Q4 staged workflow |
+| `skill/references/consistency-checklist.md`, `skill/references/canonical-facts-schema.md` | P2 | Q5 consistency procedures + fact-table schema |
+| `skill/assets/*.md` (3 templates) | P3 | character booklet / host guide / clue card templates |
+| `docs/concept.md`, `final/input.md` | P4 | Q3 concept + final input (Set 9) |
+| `docs/evaluation-plan.md`, `docs/rubric.md`, `tests/input-{1,2,3}.md` | P5 | evaluation plan, B1–B6 rubric, ≥3 test inputs |
+| `runs/log-*.md`, `docs/failure-analysis.md` | P6 | run logs + five-part failure analysis |
+| `report/q2-fun.md`, `report/q7-usage.md` | P7 | Q2 fun mechanisms + Q7 usage guide |
+| `report/main.md`, `report/q6-evaluation.md`, `final/` assembly | R8 | assembly, final v1.0 run, packaging |
+
+## D-8 Unseen-Test Guardrails (protects component C)
+
+- No concrete story content may exist inside `skill/` — only process instructions and *generic* templates. All story material lives in `final/` and `runs/`.
+- Templates must not contain named characters, places, or plots; placeholders only.
+- The input contract (D-3) keeps defaults permissive so any valid unseen input produces a genuinely new game (substantially identical output → 0 for C).
+
+## Change Log
+
+(Interface freeze: end of Stage 1 / D2. Format: date / proposer / change / approver / affected files.)

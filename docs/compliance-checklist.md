@@ -1,15 +1,30 @@
-# D 部分技术合规自查表
+# Compliance Checklist (Component D + Submission Structure)
 
-> R1 维护，D5 由 R8 全量复核。任何一项不过即阻断提交。
+> Owner: R1; executed by R8 at D5 with full re-verification. Any unchecked item blocks submission. References are to the assignment brief.
 
-- [ ] `skill/SKILL.md` 存在且为纯 Markdown 指令
-- [ ] Skill 目录仅含 `SKILL.md`、`references/`、`assets/`；无其他目录
-- [ ] `references/`、`assets/` 内无任何可执行代码、脚本、二进制
-- [ ] 无外部工具 / API / 插件 / MCP / 数据库 / 网络浏览依赖
-- [ ] 无厂商特有功能（不依赖任何特定模型的专属函数）
-- [ ] `assets/` 中如有图像资源，已提供等价的纯文字描述（默认：不用图）
-- [ ] 仅凭提交的 Skill 目录 + 用户输入即可运行（教学团队无需联系本组）
-- [ ] `final/input.md` 完整，主题与 Q3 声明一致（Set 9）
-- [ ] `final/generated-game/` 为 Skill 实跑原样输出，无手工改写内容（允许排版/拆分文件）
-- [ ] 报告含 Q1–Q7 且编号与 brief 完全一致；2500–4000 词（不含生成游戏）
-- [ ] 提交包目录结构符合 brief 第 9 节
+## D. Technical Compliance (brief §11 D, 5 marks)
+
+- [ ] `SKILL.md` present at `skill/SKILL.md` and written in pure Markdown.
+- [ ] Skill directory contains **only** `SKILL.md`, `references/`, `assets/` — no other directories or files.
+- [ ] Nothing executable anywhere in the Skill: no Python/JavaScript/shell scripts, no binaries, no notebooks.
+- [ ] No external tools, APIs, plugins, MCP servers, databases, web browsing, or retrieval systems required to run the Skill.
+- [ ] No vendor-specific features: the Skill runs on any general-purpose instruction-following LLM of ≈70B parameters or fewer.
+- [ ] Every resource needed to run the Skill is inside the submitted directory or the user input; a text-only LLM can use all assets (no image-only information).
+- [ ] `tools/` contents and any helper scripts are excluded from the submission package.
+
+## Submission Structure (brief §9)
+
+- [ ] **Submission 1 — Report:** `report/main.md` contains Q1–Q7 with the exact question numbers; 2,500–4,000 words excluding the generated game; English.
+- [ ] **Submission 2 — Skill directory:** complete `skill/` tree as specified above.
+- [ ] **Submission 3 — Final input and game:** `final/input.md` complete; `final/generated-game/` produced by the submitted Skill's final version (tag `v1.0-skill`); no manual content rewrites (formatting and file-splitting allowed).
+- [ ] Final input uses the theme set declared in Q3 (Set 9).
+- [ ] Generated game is a complete 4–6 player Jubensha-style game (overview, host guide, booklets, clues, solution, multiple endings).
+
+## Integrity and Unseen-Test Guards
+
+- [ ] No pre-written concrete story inside `skill/` (no named characters, places, or plots in `SKILL.md` or templates) — protects component C from "substantially the same" = 0.
+- [ ] Input contract in Q7 matches D-3 of `DECISIONS.md` exactly (the teaching team builds the unseen input from it).
+- [ ] `tests/` contains ≥3 inputs following the contract with meaningful variation (player count, setting, tone, difficulty) plus one difficult combination.
+- [ ] `runs/` logs at least 3 runs; `docs/failure-analysis.md` documents at least one retained failure with the five-part analysis.
+- [ ] All red herrings verified logically compatible with the true timeline (checked in the consistency stage).
+- [ ] Character booklets cross-checked against host guide and final solution (no character knows what they could not know).
