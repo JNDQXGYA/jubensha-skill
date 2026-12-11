@@ -31,16 +31,16 @@ References to `K1–K17` in this file are checks defined in `references/consiste
 - **R2 — Facts before prose.** No booklet, host guide, clue card or solution is written until gates `V1–V16` (§17) pass.
 - **R3 — One fact per row.** Split compound statements; no "and" chains that can drift apart.
 - **R4 — IDs are permanent.** Never rename, renumber or reuse an ID. New facts get the next free number.
-- **R5 — Specific over vague.** Absolute clock times (`21:05`, not "later"), named locations, observable actions. A row that cannot be checked is not a fact.
+- **R5 — Specific over vague.** Absolute clock times with day anchors, named locations and observable actions. A row that cannot be checked is not a fact.
 - **R6 — Every row is a checkable fact.** A row states something that is true in the game world, including facts about what a character believes ("C3 believes the meeting ended at 21:30"). Deliberate falsehoods are not facts; they are registered in §8 and never written as `F` rows.
 - **R7 — False statements are registered.** Any assertion that contradicts a canonical fact must exist as an `L` row, a false alibi (`SEC`), or a `deliberately_false` clue. An unregistered contradiction is a defect, never a "twist".
-- **R8 — Knowledge needs a source.** A character knows something only through `EV.observable_by`, `CL.accessible_to`, or a recorded in-game telling (`C#@ST-nn`). "It is obvious" is not a source.
+- **R8 — Knowledge needs a source.** Apply §13 to verify observation, clue receipt, a recorded telling, prior awareness of a lie or opening public knowledge. Eligibility for a clue alone cannot establish knowledge.
 - **R9 — Facts win.** Never edit the CFT to match a generated sentence. Fix the sentence, or, if the fact itself is wrong, treat it as a fact defect (§18) and regenerate every dependent document.
 - **R10 — Re-inject, do not recall.** Paste the §16 digest verbatim at the start of every stage. Never ask the model to "remember the facts".
 
 ## 2. Fill order
 
-Fill in this order. Do not start step *n+1* until step *n* passes its gate.
+Fill in this order. Check what can be verified at each step. For forward references, reserve IDs and close the gate once the referenced rows are filled. Resolve every pending gate before prose.
 
 | # | Section | Produces | Gate |
 |---|---|---|---|
@@ -54,8 +54,8 @@ Fill in this order. Do not start step *n+1* until step *n* passes its gate.
 | 8 | §11 Stages (skeleton) | `ST-01…` with `opens_clues` empty | V9 |
 | 9 | §10 Clues | `CL-01…` with `available_at_stage` | V10, V11 |
 | 10 | §11 Stages (backfill) | `opens_clues` filled from §10 | V12 |
-| 11 | §13 Knowledge matrix | `K` cells for every fact × character | V13 |
-| 12 | §12 Endings | `END-01…` | V14 |
+| 11 | §13 Knowledge matrix | one K/U/I cell per fact or lie × character | V13 |
+| 12 | §12 Endings | `END-01…` and cross-checks against objectives | V8, V14 |
 | 13 | §14 Theme anchors | one row per theme item | V15 |
 | 14 | §15 Input echo | one row per input field | V16 |
 | 15 | §16 Digest | ≤400-word block | — |
@@ -81,7 +81,7 @@ Use these as ceilings. Exceeding a ceiling is the most common cause of mid-gener
 | F-04 | `affected_target` | {{who or what was harmed, and how}} | design |
 | F-05 | `motive` | {{the reason, stated as a fact, not an interpretation}} | design |
 | F-06 | `method` | {{mechanism: what physically or socially produced the outcome}} | design |
-| F-07 | `incident_time` | {{absolute time + day anchor, e.g. "21:05 on the night before the meet"}} | design |
+| F-07 | `incident_time` | {{absolute time + day anchor}} | design |
 | F-08 | `incident_location` | {{named location that exists in the setting}} | design |
 | F-09 | {{supporting_fact_name}} | {{one sentence}} | design |
 
@@ -137,7 +137,7 @@ Rules:
 - Asymmetry in `true_relation` is allowed **only** as designed information asymmetry; note it in `tension`.
 - `knows_true_nature = no` means this character's understanding stays at `public_relation` until a clue or revelation changes it; that change must be scheduled in `CL` or `EV`.
 - `tension` names a concrete object, debt, promise, fear or obligation. "Complex relationship" is not acceptable.
-- Every edge must appear in both characters' booklets (the reverse direction may differ, but it must exist).
+- Each booklet uses its own outgoing edges, with the reverse directions in the other booklets. If `knows_true_nature = no`, retain the fields and withhold the hidden relation and any revealing tension in the player copy until the scheduled revelation.
 
 ## 7. Secrets (SEC)
 
@@ -161,10 +161,10 @@ Rules:
 
 Rules:
 
-- Any deliberately false assertion in any document needs an `L` row, **unless** it is already covered by a false alibi (`alibi.is_true = false` + `SEC`) or a `deliberately_false` clue (which must cite the `L` row).
-- `exposed_by` needs at least one obtainable clue; an unexposable lie is unfair and fails `K10`.
-- `believed_by` characters carry `K:L-nn` in the knowledge matrix.
-- Never "repair" an `L` row during a consistency pass: it is intentional. Repair only its exposure path if that path is missing.
+- Register each deliberate falsehood in an `L` row with its speaker, claim, truth reference and exposure path. False alibis retain either supported `if_false_reason` reference (`SEC` or `L`); for a `SEC` reference, use `protects` to link the corresponding `L`. A `deliberately_false` clue cites its `L` row in `if_false`.
+- `exposed_by` needs at least one clue players can obtain in time to test the claim before adjudication. A registered lie with a missing or blocked exposure path fails K10.
+- `believed_by` lists characters who believe the claim once they have encountered it. Apply §13 to decide when each can carry `K:L-nn`.
+- Preserve the intentional claim. If its exposure path fails, use §18 to repair the defective document, inconsistent fact or missing fact.
 
 ## 9. Objectives (OBJ)
 
@@ -175,10 +175,10 @@ Rules:
 Rules:
 
 - Each character has exactly one `primary` and zero to two `secondary` objectives.
-- `success_criteria` must pass three questions: (1) can it be answered yes/no? (2) who observes it, at which stage? (3) does it require reading the player's mind? If (3) is yes, rewrite.
+- In `success_criteria`, specify a binary test, who records the evidence and what observation qualifies by `judged_at`. Define the result when required evidence is absent or the named checkpoint is skipped. A missing required observation means unmet.
 - Objectives are judged independently of the truth; a character can "win" without solving the case.
 - `conflicts_with` references real IDs; conflicts may be one-way, and that asymmetry is itself a design choice.
-- Every objective must be judged in `END` settlement; an unjudgeable objective fails `K16`.
+- For `judged_at = ST-nn`, record the result at that checkpoint for use in settlement. For `judged_at = END-nn`, evaluate the test when that ending is selected and record unmet if another ending occurs. Before prose, check that all `judged_at` IDs exist and every objective can receive a yes/no result for every allowed terminal state.
 
 ## 10. Clues (CL)
 
@@ -201,6 +201,7 @@ Rules:
 - `essential = yes` when the clue supports `F-01`, `F-02`, `F-04`, `F-05`, `F-06`, `F-07` or `F-08`. Every essential clue needs a `fallback_clue_id` and at least two independent access paths.
 - `reliability = deliberately_false` requires a named fabricator, an `L` row, and at least one clue in `cross_check_with` that can expose it.
 - `reliability = incomplete` or `misleading` requires `cross_check_with`.
+- `available_at_stage`, `trigger_condition` and `accessible_to` define the opportunity to obtain a clue. The DM records actual receipt separately in the play record.
 - `is_red_herring = yes` requires a concrete `herring_compatibility`; "it is misleading" is not an answer.
 - `observable_layer` contains only what can be seen, heard, read or touched. No causation, no judgment, no emotion words.
 - The clue card's `card_text` is generated later and must be a restatement of `observable_layer` **only**.
@@ -227,11 +228,12 @@ Rules:
 
 Rules:
 
-- Two to four endings. Every ending shares `F-01…F-08`; endings change consequences, not the truth.
-- `trigger_conditions` may use only recorded state: revealed clues, public accusations, alliances, achieved objectives, disclosed secrets. No new variables.
-- `priority` gives a total order; if several endings match, the lowest number wins, and the host guide says so.
-- `winner_ids` may be empty; then `closing_points` must explain why there is no winner.
-- Every `OBJ` is resolved in at least one ending; every ending resolves at least one objective.
+- Design two to four reachable endings that share `F-01…F-08`. Vary the consequences.
+- Freeze the play record at the declared settlement point. Express `trigger_conditions` as tests of recorded actions, releases, accusations, alliances, disclosures or objective results already determined at an earlier checkpoint. For each test, specify how an absent record is handled. An objective judged at an ending may not select that ending.
+- Assign distinct positive integer `priority` values starting at 1. Select the matching row with the lowest value. Give the lowest-precedence row an unconditional trigger so it covers all states that match no earlier row.
+- After selecting the ending, complete host guide `settlement[]` for every `OBJ` using §9. Each ending's `resolved_objectives` lists at least one objective addressed by that ending, and every `OBJ` appears in at least one such list. Include the outcome and supporting play record for every objective in settlement.
+- Before prose, fix the player-success policy and carry it into host guide `winner_rule`. Check that the selected ending's fixed `winner_ids` agrees with the policy for every terminal state that selects that row. If results differ, refine the trigger predicates or the design within the two-to-four-ending budget. Explain an empty list in `closing_points`.
+- The DM first selects the ending, then settles objectives, then announces the players who succeeded using the verified `winner_ids`. Use the recorded evidence and published rules for all three decisions.
 
 ## 13. Knowledge matrix (K)
 
@@ -249,7 +251,7 @@ Cell grammar:
 | `K:EV-03` | directly observed that event |
 | `K:CL-02` | holds or has seen that clue |
 | `K:C4@ST-02` | was told by C4 at stage ST-02 (recorded) |
-| `K:L-01` | knows the claim in L-01 (may believe or repeat it) |
+| `K:L-01` | knows the claim in L-01 after encountering it (may believe or repeat it) |
 | `K:public` | public knowledge, available to every player from the start |
 | `U:absent` | not present when it happened |
 | `U:concealed` | actively hidden from this character |
@@ -259,11 +261,12 @@ Cell grammar:
 
 Rules:
 
-- Every `K` cell needs a source; every `U` cell needs a reason; every `I` cell needs an inference chain in the booklet and the clue named in `needs_evidence`.
-- `F-01` may be `K` only for the responsible party or a direct witness; if it is, the booklet must carry it as `must_conceal`, never as public text.
-- No character may be `K` on a fact whose evidence stage comes after the stage in which they use it.
-- The matrix is canonical: booklets copy their column; the host guide compiles the whole table in §1.3.
-- A character may be `K:L-nn` (believes a lie) while being `U` on the truth; that combination is the point of the deception register.
+- Use the matrix as the opening snapshot. Record later transitions in the existing event, release and disclosure notes, and have the DM record what actually happens during play. Apply a planned update only after the character observes the event, receives the clue or hears the recorded disclosure. Keep the same cell grammar for updates.
+- For `K:EV-nn`, verify the named character could and did observe an event that establishes the fact. For `K:CL-nn`, verify actual receipt or sight, after the stage opens and its trigger occurs, and that the clue establishes the fact. `accessible_to` alone establishes eligibility. For `K:C#@ST-nn`, verify the speaker knew the fact and the recipient was told at that stage. Opening knowledge uses an established pre-play source, a guaranteed opening handout issued before the character uses it, or `K:public` for information genuinely shared at the start.
+- Every `U` gives the applicable reason at that moment. Every `I` names the required clue in `needs_evidence`; its `inference_chain` uses facts and evidence the character can obtain. Keep any unrevealed conclusion or evidence in DM material until its release. Access and inference alone cannot establish a confirmed fact.
+- Use `K:L-nn` on the corresponding lie row only and only for characters who made or encountered the claim. Hearing or believing it does not establish the referenced `F` fact. A character may know the claim and still be `U` on the truth.
+- Opening `F-01` may be `K` only for the responsible party or a direct witness with a supported source. The booklet carries its ID in `must_conceal` and gives only permitted partial knowledge. Full truth remains in DM material until the intended reveal.
+- Booklets follow their own opening column. Keep unrevealed facts in `unknown[]` or `knowable_by_inference[]` as appropriate, with neutral IDs or player-safe prompts. The host guide keeps the complete opening matrix in §1.3 and uses existing release, event and disclosure notes for later changes. Withhold other characters' private information from player materials until authorized disclosure.
 
 ## 14. Theme anchors (TA)
 
@@ -281,7 +284,7 @@ Rules:
 
 | input_field | value | enforced_in | verified_by |
 |---|---|---|---|
-| `theme_items` | {{three items}} | TA | all three present and structural |
+| `theme_items` | {{three items}} | TA | all three present; at least two structural |
 | `players` | {{4 / 5 / 6}} | C registry | character count equals value |
 | `setting` | {{text or default}} | F-08, EV locations | every location fits the setting |
 | `genre` | {{text or default}} | F-01, tone of cards | no genre contradiction |
@@ -330,14 +333,14 @@ Rules:
 | V4 | every participant can physically be at every event location in time |
 | V5 | every character has ≥1 event, ≥1 secret, ≥1 primary objective; relationship edges complete |
 | V6 | every secret names what it protects |
-| V7 | every deliberate falsehood has an `L` row, and every `L` has an exposure path |
-| V8 | every character has judgeable objectives |
+| V7 | every deliberate falsehood resolves to an `L` row with an obtainable exposure path |
+| V8 | every objective has a recorded-evidence test, a valid checkpoint and a result in every allowed terminal state |
 | V9 | 3–5 stages, durations within playtime |
 | V10 | every clue supports a fact or objective; `observable_layer` is interpretation-free |
 | V11 | every essential clue has a fallback and two access paths |
-| V12 | clue-to-stage mapping is one-to-one and complete |
-| V13 | every knowledge cell is sourced, reasoned or has an inference chain |
-| V14 | 2–4 endings, all sharing `F-01…F-08`, triggers use recorded state only |
+| V12 | each clue opens in exactly one stage and each stage opens at least one clue |
+| V13 | opening K/U/I cells and later transitions meet §13 source, timing and audience rules |
+| V14 | 2–4 reachable endings share `F-01…F-08`; observable triggers, unique priority and fallback select one ending; settlement and winners follow §9 and §12 |
 | V15 | at least two theme anchors are structural and cite real fields |
 | V16 | every input field and every forbidden element is mapped and checked |
 
@@ -350,12 +353,13 @@ Gate rule: all sixteen must pass before Stage 2. Record the pass date in the CFT
 - Add a fact: append the next free ID, fill every dependent table, re-run the affected gates.
 - Correct a fact: edit in place and log it; no regeneration needed.
 
-**After prose exists:**
+**After prose exists:** Apply the class and re-run scope in `consistency-checklist.md` §3.
 
-- Treat any change to `F-01…F-08` as a **fact defect**: update the CFT, regenerate every dependent document (booklets, host guide, cards, solution), then run the full checklist.
-- Adding a fact is allowed only if no existing document contradicts it; append with a new ID and regenerate the documents that must cite it.
-- Never rename, renumber or reuse an ID.
-- Never edit a document to match a sentence; edit the sentence to match the table.
+- **A:** Fix the affected documents from the CFT and re-run failed and affected related checks.
+- **B:** Correct the inconsistent or unusable CFT, revalidate affected gates, refresh the digest and regenerate all dependent documents. Re-run K1–K17.
+- **C:** Verify the registered deception and its exposure path. Preserve the intentional claim. Handle any exposure-path defect as A, B or D.
+- **D:** Add the missing fact with the next free ID where applicable, or complete the missing registry entry. Update dependent tables, refresh the digest if affected, revalidate affected gates, regenerate affected documents and re-run related checks.
+- Keep IDs stable and log CFT changes below.
 
 Change log (append-only):
 
@@ -368,8 +372,7 @@ Change log (append-only):
 - A filled CFT should be 1,200–1,600 words. If it is longer, shorten `observable_layer`, `closing_points` and `use_notes`; never delete facts.
 - The digest is ≤400 words and is the only block pasted into every stage.
 - During generation, paste the digest plus the one section a stage needs; do not paste the whole CFT.
-- During the consistency pass, read the full CFT plus one document at a time; compare across documents through the registries, not by re-reading the whole game.
-- If the model's context is under 16k tokens, split the game by act and run the checklist per act, then run the cross-document checks on the tables only.
+- During the consistency pass, read the full CFT and review generated files in batches. Keep citations across batches so the final K1–K17 verdicts include every relevant source.
 
 ## 20. Field registry (the shared vocabulary)
 
@@ -463,3 +466,33 @@ clue cards      : clue_id, clue_name, carrier_type, observable_layer, available_
 | `endings[].ending_id` | §12 |
 | `theme_anchor[].carried_by_field` | §14 |
 | `input_echo[]` | §15 |
+
+P3's template-local fields are retained as written. Use the following sources and boundaries when checking these fields.
+
+| P3 template fields | Source or check |
+|---|---|
+| `target_id` in `relationships[]` and `reasons_to_interact[]`; `reason`, `urgency` | Use the existing character and directed relationship records. Keep interaction prompts inside the holder's knowledge boundary. |
+| `content`, `others_know`, `disclosure_value` in `private_information[]` | Use the referenced fact and opening knowledge matrix. Limit the rendered content to the holder's permitted information. |
+| `how_learned`, `certainty`, `why_unknown`, `inference_chain`, `needs_evidence` | Use §13's source and timing rules. Suspicion does not establish an F fact. |
+| `from_whom`, `if_exposed` in `must_conceal[]` | Use the linked fact and concealment consequences in §7. |
+| `claimed_time`, `claimed_location`, `claimed_with`, `is_true`, `if_false_reason` in `alibi` | Use §4 and §5 to verify the claim, and §§7–8 for a registered false alibi. |
+| `player_seat`, `public_title`, `one_line_premise`; `playtime_minutes`, `difficulty`, `tone`, `setting`, `genre`, `supernatural` on the host cover | Use character order and public identity, opening public facts, and the input echo respectively. |
+| `essential` and `card_text` | Use §10. Keep `essential` with the DM metadata and send only the observation text to players. |
+
+## 21. Decisions pending R1 review
+
+### A. D-10 labels for endings and objective adjudication
+
+- **Current implementation** uses the §12 `END-nn` registry and §9 `OBJ-nn` registry. P3's host guide uses those IDs in `endings[]`, `settlement[]` and `winner_rule`; the booklet references the same objectives.
+- **Latest specification** names F13 for endings with `EN1..ENk` and F14 for per-character objective adjudication (DECISIONS v2 D-7 and D-10; WORKPLAN §3).
+- **Conflict** arises because the working `F-nn` namespace already holds facts, and a second per-ending ID would duplicate existing P3 references.
+- **Recommendation** treats F13 and F14 as specification labels for §12 and §9 respectively, with settlement linking both registries. Keep `END-nn` and `OBJ-nn` as the sole operational IDs.
+- **Impact** covers DECISIONS, WORKPLAN, P1's ending stage, P3's host guide and booklet, and the P2 references. R1 should ratify the mapping and update the normative wording before interface freeze.
+
+### B. Canonical context at each generation stage
+
+- **Current implementation** uses a verbatim digest of up to 400 words at each stage, plus the required full registry sections. Final QA reads the complete CFT.
+- **Latest specification** in WORKPLAN §3 calls for a one-page full CFT re-pasted verbatim at every stage.
+- **Conflict** arises because compressing the full registries to one page or injecting all rows at every stage changes the context budget and can omit or crowd out needed evidence on smaller models.
+- **Recommendation** keeps the complete CFT authoritative, injects the verbatim digest and cited full registry sections for generation, and requires the full CFT for final QA. Refresh the digest after affected fact changes.
+- **Impact** covers P1's prompt assembly and context budget, P2 §16 and §19, and P6's later portability evaluation. R1 should align WORKPLAN with the approved policy. P1 should confirm which sections each stage receives. This proposal leaves the current handoff in use pending that decision.
