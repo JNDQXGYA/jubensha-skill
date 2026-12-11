@@ -1,201 +1,201 @@
 ---
 asset: character-booklet-template
 owner: P3
-version: 0.2
-aligned_with: skill/references/canonical-facts-schema.md v0.1 (§6, §7, §8, §9, §13, §20)
+version: 0.3
+aligned_with: skill/references/canonical-facts-schema.md (§6, §7, §8, §9, §13, §20)
 ---
 
-## 用途
+## Purpose
 
-为每位玩家生成一份角色册。`players` 为 4/5/6，本模板复制 N 份，`character_id` 依次为 `C1…CN`，与 `player_seat` 一一对应。
+Generate one character booklet per player. With `players` = 4/5/6, copy this template N times; `character_id` runs `C1…CN`, one-to-one with `player_seat`.
 
-一份角色册只服务一个玩家：它必须让该玩家知道自己是谁、想干什么、能说什么、绝不能说什么，但**不能让他知道真相**。
+A booklet serves exactly one player: it must tell that player who they are, what they want, what they may say, and what they must never say — but it must **not** tell them the truth.
 
-## 填写前必读：三条禁令
+## Three prohibitions before filling
 
-1. **不得写入 `F-01`（`central_truth`）原文**。角色册里只能出现 `F-id` 引用，以及该角色对事实的局部理解（可以是错的、不完整的）。写进真相等于毁掉整局的信息不对称，且直接违反检查 K8。
-2. **每条 `known` 必须写明来源**。来源只能是 `K:EV-nn`、`K:CL-nn`、`K:C#@ST-nn`、`K:L-nn`、`K:public` 之一。写不出来源的"我知道"，就是违反 K7。
-3. **不得引入 CFT 之外的新事实**。需要新事实时回 CFT 登记（新增 `F-nn`），再回来写本册。禁止在册子里就地发明时间、地点、关系。
+1. **Never write the text of `F-01` (`central_truth`) into a booklet.** Only `F-id` references and the character's *partial understanding* (which may be wrong or incomplete) are allowed. Writing the truth destroys the game's information asymmetry and fails check K8.
+2. **Every `known` entry needs a source.** The source must be one of `K:EV-nn`, `K:CL-nn`, `K:C#@ST-nn`, `K:L-nn`, `K:public`. A knowledge claim without a source fails K7.
+3. **Never introduce facts outside the CFT.** If a new fact is needed, register it in the CFT first (next free `F-nn`), then return to this booklet. Do not invent times, places, or relationships on the spot.
 
-## 填写顺序
+## Fill order
 
-先填 **0 → 3 → 5 → 6 → 7 → 8 → 9** 的结构位，再回头润色 **1、2、11** 的叙述文字。
+Fill the structural sections **0 → 3 → 5 → 6 → 7 → 8 → 9** first, then polish the prose in **1, 2, 11**.
 
-理由：结构位全部对应 CFT 的某一列，先填能把矛盾暴露在动笔之前；反过来先写散文，模型会为了迁就已有措辞去改结构位，这就是矛盾源头。
+Reason: every structural section maps to a CFT column; filling them first exposes contradictions before prose exists. Writing prose first pushes the model to bend structural fields to fit existing sentences — that is where contradictions come from.
 
 ---
 
-## 0. 角色标识　**必填**
+## 0. Identity — **required**
 
-- `character_id`：C{{n}}
-- `player_seat`：{{1–6}}（与 `character_id` 顺序一致，不得重排）
-- `public_title`：{{其他玩家对他的称呼}}
-- `one_line_role`：{{一句话功能定位}}
+- `character_id`: C{{n}}
+- `player_seat`: {{1–6}} (same order as `character_id`; never reorder)
+- `public_title`: {{how other players address this character}}
+- `one_line_role`: {{function in play, not plot summary}}
 
-`public_title` 不得超过 12 字，且不得暗示真相（不能叫"真凶"）。
+`public_title` is at most 6 words and must not hint at the truth (never "the culprit").
 
-`one_line_role` 写他在局里的作用（持有唯一副本 / 在保护某人 / 被所有人怀疑），不是剧情介绍。对应 CFT §6.1 的 `one_line_role`。
+`one_line_role` states the character's function ("holds the only copy", "is protecting someone", "is suspected by everyone"), matching `one_line_role` in CFT §6.1.
 
-## 1. 公开身份 `public_identity`　**必填｜≤80 字**
+## 1. Public identity `public_identity` — **required, ≤40 words**
 
-- 其他玩家开局就能知道的那一层：身份、职务、与事件场所的关系。
-- 不得包含任何秘密或只有自己知道的信息（K8 检查此项）。
+- The layer every player may know at the start: identity, role, connection to the incident setting.
+- Contains no secret and no private information (checked by K8).
 
-## 2. 背景 `background`　**必填｜≤150 字**
+## 2. Background `background` — **required, ≤80 words**
 
-- 只写与本次事件直接相关的经历。
-- 不写身世散文。每句话都要能在某个 `EV-nn` 里找到对应事件。
+- Only experience directly relevant to the central incident.
+- No life-story prose. Every sentence must map to an existing `EV-nn`.
 
-## 3. 关系 `relationships[]`　**必填｜恰好 n−1 条**
+## 3. Relationships `relationships[]` — **required, exactly n−1 rows**
 
 | `target_id` | `public_relation` | `true_relation` | `knows_true_nature` | `tension` |
 |---|---|---|---|---|
-| C{{x}} | {{别人以为的关系}} | {{实际的关系}} | {{yes / no}} | {{具体的摩擦点}} |
+| C{{x}} | {{what others believe}} | {{what is actually the case}} | {{yes / no}} | {{the concrete point of friction}} |
 
-填写要求：
+Rules:
 
-- 覆盖其他每一位角色，一条不漏。CFT 的 `REL` 是全向的（共 n×(n−1) 条），本册取其中 n−1 条；反向那条必须存在于对方册中（K6）。
-- `knows_true_nature` 只能填 `yes` 或 `no`。填 `no` 表示该角色对这段关系的认知停留在 `public_relation`，后续的认知改变必须在某个 `CL-nn` 或 `EV-nn` 里排定，不能凭剧情需要临时改。
-- `tension` 必须点名具体的东西：某物件、某笔债、某个承诺、某种恐惧。写"关系复杂"不合格。
+- Cover every other character, none omitted. The CFT `REL` table is fully directed (n×(n−1) rows); this booklet takes n−1 of them, and the reverse edge **must exist in the other character's booklet** (K6).
+- `knows_true_nature` is `yes` or `no` only. `no` means this character's understanding stays at `public_relation`; any later change of understanding must be scheduled in a `CL-nn` or `EV-nn`, never improvised.
+- `tension` names something concrete: an object, a debt, a promise, a fear. "Complicated relationship" is not acceptable.
 
-## 4. 私密信息 `private_information[]`　**必填｜≥2 条**
+## 4. Private information `private_information[]` — **required, ≥2 rows**
 
 | `fact_id` | `content` | `others_know` | `disclosure_value` |
 |---|---|---|---|
-| F-{{nn}} | {{我知道但尚未公开的事}} | {{谁也知道}} | {{favourable / harmful / neutral}} |
+| F-{{nn}} | {{what I know but have not made public}} | {{who else knows}} | {{favourable / harmful / neutral}} |
 
-三个字段各管一件事，边界必须清楚，否则会重复填写：
+Three fields, three distinct jobs — keep the boundary clear or rows will be duplicated:
 
-- `known[]` 管"我知道"——供一致性检查，回答"他凭什么知道"。
-- `private_information[]` 管"我要不要说出来"——供玩法，回答"这张牌什么时候打"。
-- `secrets[]` 管"我在藏"——曝光有实际代价。
+- `known[]` answers "what do I know" — for consistency checking ("how could they know this").
+- `private_information[]` answers "should I say it" — for play ("when do I play this card").
+- `secrets[]` answers "what am I hiding" — exposure has a real cost.
 
-同一条 `F-id` 可同时出现在 `known` 与 `private_information`，这是设计意图，不是重复。
+The same `F-id` may appear in both `known` and `private_information`; that is intentional, not duplication.
 
-`disclosure_value` 使用英文枚举，中文释义可写在括号里供玩家阅读，例如 `harmful（说出去对我有害）`。
+`disclosure_value` uses the English enumeration only.
 
-## 5. 秘密 `secrets[]`　**必填｜≥1 条，≤3 条**
+## 5. Secrets `secrets[]` — **required, ≥1 and ≤3 rows**
 
 | `secret_id` | `content` | `secret_type` | `kept_from` | `exposure_consequence` | `revealed_at` | `protects` |
 |---|---|---|---|---|---|---|
-| SEC-{{nn}} | {{藏的是什么}} | {{actively_hidden / unaware / revealed_later}} | {{对谁隐瞒}} | {{被戳破会失去什么}} | {{ST-nn / never}} | {{F-nn 或 L-nn}} |
+| SEC-{{nn}} | {{what is hidden}} | {{actively_hidden / unaware / revealed_later}} | {{C ids / public}} | {{what I lose if exposed}} | {{ST-nn / never}} | {{F-nn or L-nn}} |
 
-- `actively_hidden`：我清楚在藏，且会主动掩饰。
-- `unaware`：我还没意识到这是秘密，留给后段反转。
-- `revealed_later`：我计划在某阶段自曝，`revealed_at` 必须是已存在的 `ST-nn`。
-- `protects` 必须指向一条事实或一条谎言。保护不了任何东西的秘密是噪音，应删除（V6）。
-- 秘密不等于谎言：隐瞒是 `SEC`，说假话是 `L`，两者不得混填。
+- `actively_hidden`: I know I am hiding it and actively cover it up.
+- `unaware`: I do not yet realise this is a secret — reserved for a later twist.
+- `revealed_later`: I plan to disclose it at a stage; `revealed_at` must name an existing `ST-nn`.
+- `protects` must reference a fact or a lie. A secret that protects nothing is noise; delete it (V6).
+- A secret is not a lie: concealment is `SEC`, a false statement is `L`. Never merge them.
 
-## 6. 目标 `objectives[]`　**必填｜1 条 `primary` + 0–2 条 `secondary`**
+## 6. Objectives `objectives[]` — **required, one `primary` + 0–2 `secondary`**
 
 | `objective_id` | `text` | `priority` | `success_criteria` | `judged_at` | `conflicts_with` |
 |---|---|---|---|---|---|
-| OBJ-{{nn}} | {{我要达成什么}} | {{primary / secondary}} | {{谁在何时观测什么}} | {{ST-nn / END-nn}} | {{OBJ-nn}} |
+| OBJ-{{nn}} | {{what I want}} | {{primary / secondary}} | {{who observes what, when}} | {{ST-nn / END-nn}} | {{OBJ-nn}} |
 
-`success_criteria` 必须过三问，三条都答得上才算合格：
+`success_criteria` must pass three questions; all three must be answerable:
 
-1. 能不能用"是/否"判定？
-2. 由谁在哪个阶段观测得到？
-3. 是否需要读到玩家的内心才能判定？（若需要，重写）
+1. Can it be answered yes/no?
+2. Who observes it, at which stage?
+3. Does it require reading the player's mind? (If yes, rewrite.)
 
-反例：`希望被大家理解`，不可判定。
+Bad: "hopes to be understood by everyone" — unjudgeable.
 
-正例：`在 accusation phase 结束时，至少两名其他玩家公开表示相信我的说法`，可判定。
+Good: "at the end of the accusation phase, at least two other players publicly state they believe my account" — judgeable.
 
-`judged_at` 是必填项：没有判定时点，这个目标在结局结算时会悬空（K16）。
+`judged_at` is required: without a judging point the objective hangs at settlement (K16).
 
-目标与真相无关：角色可以查不出案子，却达成了自己的目标。
+Objectives are independent of the truth: a character can win without solving the case.
 
-## 7. 知识边界　**必填｜三列缺一不可，记法照抄知识矩阵**
+## 7. Knowledge boundary — **required, all three lists, cell grammar copied from the matrix**
 
-### 7.1 `known[]` — 我确认知道
+### 7.1 `known[]` — what I confirm I know
 
 | `fact_id` | `how_learned` | `certainty` |
 |---|---|---|
-| F-{{nn}} 或 L-{{nn}} | {{K:EV-nn / K:CL-nn / K:C#@ST-nn / K:L-nn / K:public}} | {{confirmed / suspects}} |
+| F-{{nn}} or L-{{nn}} | {{K:EV-nn / K:CL-nn / K:C#@ST-nn / K:L-nn / K:public}} | {{confirmed / suspects}} |
 
-`how_learned` 只能从下面五种里选一种，不得写自由文本：
+`how_learned` must be exactly one of these five, never free text:
 
-- `K:EV-nn`：亲眼看到或听到该事件
-- `K:CL-nn`：持有或见过该线索
-- `K:C#@ST-nn`：某角色在某阶段告知（须已记录）
-- `K:L-nn`：知道某条谎言的内容（可能相信，也可能只是听过）
-- `K:public`：开局人人皆知的公共信息
+- `K:EV-nn`: directly saw or heard that event
+- `K:CL-nn`: holds or has seen that clue
+- `K:C#@ST-nn`: told by that character at that stage (recorded)
+- `K:L-nn`: knows the claim of that lie (may believe it or merely have heard it)
+- `K:public`: public knowledge from the start
 
-这五种是并列关系，不是递进：角色可以处于 `K:L-01`（相信一个谎言）同时处于 `U`（不知道真相）。这正是谎言登记存在的意义。
+These are parallel states, not a progression: a character can be `K:L-01` (believes a lie) while being `U` on the truth. That combination is the point of the deception register.
 
-### 7.2 `unknown[]` — 我确认不知道
+### 7.2 `unknown[]` — what I confirm I do not know
 
 | `fact_id` | `why_unknown` |
 |---|---|
 | F-{{nn}} | {{U:absent / U:concealed / U:no_access / U:not_told}} |
 
-- `U:absent`：事发时不在场
-- `U:concealed`：被他人主动隐瞒
-- `U:no_access`：没有任何途径接触证据
-- `U:not_told`：别人选择不告诉他
+- `U:absent`: not present when it happened
+- `U:concealed`: actively hidden from me
+- `U:no_access`: no route to the evidence exists
+- `U:not_told`: others chose not to tell me
 
-### 7.3 `knowable_by_inference[]` — 我能推出来但尚未确认
+### 7.3 `knowable_by_inference[]` — what I could infer but have not confirmed
 
 | `fact_id` | `inference_chain` | `needs_evidence` |
 |---|---|---|
-| F-{{nn}} | {{从已知的 A 和 B，可以推出 C}} | {{I:CL-nn}} |
+| F-{{nn}} | {{from known A and B, C follows}} | {{I:CL-nn}} |
 
-这一列是可解性的保险：玩家不必拿到直白证据，也能靠推理逼近真相。写不出推理链的，说明该结论目前不可解。
+This list is the solvability insurance: players can approach the truth by reasoning without direct evidence. If no inference chain can be written, the conclusion is currently unsolvable.
 
-## 8. 须隐瞒 `must_conceal[]`　**必填｜≥1 条**
+## 8. Must conceal `must_conceal[]` — **required, ≥1 row**
 
 | `fact_id` | `from_whom` | `if_exposed` |
 |---|---|---|
-| F-{{nn}} | {{对谁隐瞒}} | {{一旦被说破，我会失去什么}} |
+| F-{{nn}} | {{from whom}} | {{what I lose if it comes out}} |
 
-若本角色是责任人（`F-02` 指向自己），`F-01` 必须出现在本表，且不得出现在 `public_identity`、`opening_line` 或 `background` 里（K8 明确检查这一点）。
+If this character is the responsible party (`F-02` points to them), `F-01` must appear in this table and must never appear in `public_identity`, `opening_line`, or `background` (K8 checks exactly this).
 
-## 9. 互动理由 `reasons_to_interact[]`　**必填｜n−1 条**
+## 9. Reasons to interact `reasons_to_interact[]` — **required, n−1 rows**
 
 | `target_id` | `reason` | `urgency` |
 |---|---|---|
-| C{{x}} | {{我为什么必须主动找他谈}} | {{opening / midgame / forced}} |
+| C{{x}} | {{why I must approach them}} | {{opening / midgame / forced}} |
 
-- `opening`：开局就得谈，不谈会卡住
-- `midgame`：中段才成为必要
-- `forced`：只有被逼到墙角才会谈
+- `opening`: must talk at the start or play stalls
+- `midgame`: becomes necessary mid-game
+- `forced`: only talks when cornered
 
-每人一条，缺一条就有玩家可能被晾在一边（B5"是否有玩家形同虚设"）。
+One row per other character; a missing row risks a sidelined player (B5, "is any player largely irrelevant").
 
-`reason` 要具体到"我知道他手里有某样东西"这个级别，不能写"我们有旧交"。
+`reason` must be concrete ("I know they hold X"), never "we have a history".
 
-## 10. 行踪与不在场证明 `alibi`　**条件必填**
+## 10. Alibi `alibi` — **conditionally required**
 
-触发条件：该角色在 `F-07`（事件时间）前后 60 分钟内有争议行踪。不满足则整节省略，不留空表。
+Trigger: this character has disputed movement within 60 minutes around `F-07` (incident time). Otherwise omit the whole section; no empty table.
 
-- `claimed_time`：{{我声称自己在何时}}
-- `claimed_location`：{{我声称自己在何地}}
-- `claimed_with`：{{我声称和谁在一起}}
-- `is_true`：{{true / false}}
-- `if_false_reason`：{{SEC-nn 或 L-nn}}
+- `claimed_time`: {{the time I claim}}
+- `claimed_location`: {{the place I claim}}
+- `claimed_with`: {{who I claim to be with}}
+- `is_true`: {{true / false}}
+- `if_false_reason`: {{SEC-nn or L-nn}}
 
-`is_true = false` 时，`if_false_reason` 必须指向两条路径之一：
+When `is_true = false`, `if_false_reason` must point to one of two registers:
 
-- `SEC-nn`：这个假行踪本身就是一条被隐瞒的秘密，说法已在秘密表里登记；
-- `L-nn`：这个假行踪是一条独立编造的谎言，谎言表里有独立行。
+- `SEC-nn`: the false alibi is itself a concealed secret, already registered in the secret table;
+- `L-nn`: the false alibi is an independently fabricated lie with its own row in the lie register.
 
-两条都指不出来，这就是一个意外矛盾，不是设计好的谎言，K10 会判 FIX。
+If neither can be named, this is an accidental contradiction, not a designed lie, and K10 rules FIX.
 
-## 11. 开场建议 `opening_line`　**选填｜≤60 字**
+## 11. Opening line `opening_line` — **optional, ≤30 words**
 
-一句话，帮玩家在首轮开口。不得泄露 `must_conceal` 的任何内容（K8）。
+One sentence to help the player open in round one. Must not leak anything in `must_conceal` (K8).
 
 ---
 
-## 交付前自检（逐条回答"是/否"，出现"否"必须回改；括号内为对应检查项）
+## Pre-delivery self-check (answer yes/no; any "no" must be fixed; check IDs in parentheses)
 
-1. 本册有没有出现 CFT 中不存在的 F 事实？（K1）
-2. 每条 `known` 的 `how_learned` 都是五种 K 记法之一吗？（K7）
-3. 本册有没有出现 `F-01` 原文？（K8）
-4. 每条 `relationships` 在对方册里都有反向条目吗？（K6）
-5. 每条 `objectives` 都有 `judged_at`，且 `success_criteria` 可判定吗？（K16）
-6. 每条 `secrets` 的 `protects` 都指向真实存在的 `F-id` 或 `L-id` 吗？（V6）
-7. `alibi.is_true = false` 时，`if_false_reason` 指向的是 `SEC` 或 `L` 吗？（K10）
-8. 我对其他每一个角色都至少有一条 `reasons_to_interact` 吗？（B5）
-9. 假如我是拿到这本册子的玩家，读完我知道下一步该去找谁谈吗？
+1. Does this booklet contain any fact absent from the CFT? (K1)
+2. Is every `how_learned` one of the five K notations? (K7)
+3. Does the text of `F-01` appear anywhere in this booklet? (K8)
+4. Does every `relationships` row have its reverse edge in the other booklet? (K6)
+5. Does every objective have `judged_at` and a judgeable `success_criteria`? (K16)
+6. Does every `protects` reference an existing `F-id` or `L-id`? (V6)
+7. When `alibi.is_true = false`, does `if_false_reason` name a `SEC` or an `L`? (K10)
+8. Is there at least one `reasons_to_interact` row for every other character? (B5)
+9. As the player holding this booklet, do I know whom to approach next?

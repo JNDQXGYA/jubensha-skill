@@ -1,87 +1,87 @@
 ---
 asset: host-guide-template
 owner: P3
-version: 0.2
-aligned_with: skill/references/canonical-facts-schema.md v0.1 (§4, §5, §11, §12, §13, §14, §15, §20)
+version: 0.3
+aligned_with: skill/references/canonical-facts-schema.md (§4, §5, §11, §12, §13, §14, §15, §20)
 ---
 
-## 用途
+## Purpose
 
-生成一份只给 DM 看的主持手册。DM 不是玩家角色，他掌握全部真相、控制节奏、发放线索、裁决分支、判定结局。
+Generate the DM-only host guide. The DM is not a player character: they hold the full truth, pace the stages, release clues, adjudicate branches, and determine the ending.
 
-手册要回答 DM 的六个问题：真相是什么、什么时候说什么、玩家乱来怎么办、怎么算结束、谁赢了、什么绝对不能做。
+The guide answers six questions for the DM: what is the truth, what is said when, what to do when players go off-script, how the game ends, who wins, and what must never be done.
 
-## 填写前必读：三条禁令
+## Three prohibitions before filling
 
-1. **真相章节只许原样搬入，不许改写**。第 1 节的内容从 CFT 逐字复制，不是"用自己的话复述一遍"。复述即制造第二事实源，两份措辞一旦出现细微差别，后续所有文档都会各引一套（K1）。
-2. **只能调节节奏，不能修改事实**。DM 的权力范围限于"什么时候放出什么"和"走哪条分支"，不包括改时间、改动机、改责任人。
-3. **每个判定条件必须可观测**。写"如果玩家表现得很怀疑"不合格，写"如果至少两名玩家在公开讨论中指名怀疑 C2"才合格。
+1. **The truth sections are copied, never rewritten.** Section 1 reproduces the CFT verbatim — not "in your own words". A paraphrase creates a second source of truth; once the two wordings drift apart, every later document cites a different one (K1).
+2. **The DM may adjust pacing, never facts.** DM authority covers "what is released when" and "which branch is taken"; it never covers changing times, motives, or the responsible party.
+3. **Every trigger condition must be observable.** "If players seem suspicious" fails; "if at least two players publicly name C2 as a suspect" passes.
 
-## 填写顺序
+## Fill order
 
-**1 → 0 → 2 → 3 → 4 → 7 → 5 → 6 → 8**。
+**1 → 0 → 2 → 3 → 4 → 7 → 5 → 6 → 8**.
 
-先定真相与边界，再定节奏，再定结局，最后才写分支与应急。理由：分支和应急是为结局服务的，结局又是为目标结算服务的；顺序颠倒会导致写了半天分支却凑不出可判定的结局。
+Truth and boundaries first, then pacing, then endings, and only then branches and contingencies. Reason: branches and contingencies serve the endings, and the endings serve objective settlement; reversing the order produces branches that cannot reach a judgeable ending.
 
 ---
 
-## 0. 封面信息　**必填**
+## 0. Cover — **required**
 
-- `title`：{{游戏标题}}
-- `player_count`：{{4 / 5 / 6}}，等于输入字段 `players`，不得改写
-- `playtime_minutes`：{{总时长，整数}}
-- `difficulty`：{{easy / medium / hard}}
-- `tone`：{{基调}}
-- `setting`：{{场景}}
-- `genre`：{{类型}}
-- `supernatural`：{{true / false}}
-- `one_line_premise`：{{一句话前提，≤40 字，不得泄露真相}}
+- `title`: {{game title}}
+- `player_count`: {{4 / 5 / 6}}, equal to the input field `players`; never rewritten
+- `playtime_minutes`: {{total minutes, integer}}
+- `difficulty`: {{easy / medium / hard}}
+- `tone`: {{tone}}
+- `setting`: {{setting}}
+- `genre`: {{genre}}
+- `supernatural`: {{true / false}}
+- `one_line_premise`: {{one sentence, ≤25 words, must not leak the truth}}
 
-### 0.1 输入回显 `input_echo[]`　**必填**
+### 0.1 Input echo `input_echo[]` — **required**
 
 | `input_field` | `value` | `enforced_in` | `verified_by` |
 |---|---|---|---|
-| `theme_items` | {{三个主题词}} | TA（主题锚定表） | 三个都出现且至少两个结构性 |
-| `players` | {{4 / 5 / 6}} | C 名册 | 角色数量等于此值 |
-| `setting` | {{文本}} | F-08、各 EV 地点 | 所有地点都符合设定 |
-| `genre` | {{文本}} | F-01、卡片语气 | 无类型冲突 |
-| `tone` | {{文本}} | `card_text`、DM 念白 | 无喜剧或血腥错位 |
-| `difficulty` | {{easy / medium / hard}} | 线索数量、交叉深度 | 在声明难度下可解 |
-| `supernatural` | {{true / false}} | F-06 | 手法与该标记一致 |
-| `playtime_minutes` | {{整数}} | 各 ST 时长 | 时长之和不超过此值 |
-| `forbidden_elements` | {{列表}} | 全部文档 | 每项单独一条"已排除"检查 |
-| `special_requirements` | {{文本}} | 逐条点名的设计元素 | 逐条检查 |
+| `theme_items` | {{the three items}} | TA (theme anchors) | all three present, ≥2 structural |
+| `players` | {{4 / 5 / 6}} | C registry | character count equals value |
+| `setting` | {{text}} | F-08, EV locations | every location fits the setting |
+| `genre` | {{text}} | F-01, card tone | no genre contradiction |
+| `tone` | {{text}} | `card_text`, DM narration | no comic/gore mismatch |
+| `difficulty` | {{easy / medium / hard}} | clue count, cross-check depth | solvable at the stated level |
+| `supernatural` | {{true / false}} | F-06 | method matches the flag |
+| `playtime_minutes` | {{integer}} | ST durations | sum ≤ value |
+| `forbidden_elements` | {{list}} | all documents | one "absent" check per item |
+| `special_requirements` | {{text}} | named design element per clause | requirement-by-requirement check |
 
-填写要求：
+Rules:
 
-- 逐字回显输入，不得悄悄改动任何值。封面用 `player_count`，但回显表里写输入字段名 `players`，两者指向同一个值。
-- `forbidden_elements` 的每一项都要单独一条排除检查；笼统写"未使用"不算证据。
-- 用户可能改动任何被支持的字段，每次生成都要重填，不得复用上一局的表。
+- Echo the input exactly; never silently change a value. The cover uses `player_count`, but this table records the input field name `players`; both point to the same value.
+- Every `forbidden_elements` entry gets its own absence check; a blanket "none used" is not evidence.
+- The user may change any supported field; refill for every input, never reuse a previous game's tables.
 
-## 1. DM 必读：完整背景与隐藏真相　**必填**
+## 1. DM only: full background and hidden truth — **required**
 
-### 1.1 一句话真相
+### 1.1 The truth in one sentence
 
-`F-01`（`central_truth`）：{{从 CFT 逐字复制，不得改写}}
+`F-01` (`central_truth`): {{copied verbatim from the CFT, never rewritten}}
 
-### 1.2 事实清单
+### 1.2 Fact list
 
-| `fact_id` | 字段 | 值 |
+| `fact_id` | field | value |
 |---|---|---|
-| F-01 | `central_truth` | {{逐字复制}} |
-| F-02 | `responsible_party` | {{逐字复制}} |
+| F-01 | `central_truth` | {{verbatim}} |
+| F-02 | `responsible_party` | {{verbatim}} |
 | F-03 | `responsible_party_type` | {{person / group / institution / system / natural_force / accident}} |
-| F-04 | `affected_target` | {{逐字复制}} |
-| F-05 | `motive` | {{逐字复制}} |
-| F-06 | `method` | {{逐字复制}} |
-| F-07 | `incident_time` | {{逐字复制，绝对时刻}} |
-| F-08 | `incident_location` | {{逐字复制}} |
+| F-04 | `affected_target` | {{verbatim}} |
+| F-05 | `motive` | {{verbatim}} |
+| F-06 | `method` | {{verbatim}} |
+| F-07 | `incident_time` | {{verbatim, absolute time}} |
+| F-08 | `incident_location` | {{verbatim}} |
 
-若 CFT 还有 `F-09…` 的支撑事实，续在下方，编号照抄。
+If the CFT has supporting facts `F-09…`, continue below with the same IDs.
 
-### 1.3 知识矩阵　**必填**
+### 1.3 Knowledge matrix — **required**
 
-行是事实与已登记的谎言，列是角色。单元格记法照抄 CFT §13。
+Rows are facts and registered lies; columns are characters. Cell grammar copied from CFT §13.
 
 | `fact_id` | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---|---|---|---|---|
@@ -89,161 +89,161 @@ aligned_with: skill/references/canonical-facts-schema.md v0.1 (§4, §5, §11, �
 | F-02 | … | … | … | … | … | … |
 | L-01 | {{K:L-01}} | … | … | … | … | … |
 
-单元格取值只能在下列范围内：
+Cells may only take these values:
 
-- `K:EV-nn` 亲眼看到该事件；`K:CL-nn` 持有或见过该线索；`K:C#@ST-nn` 某人某阶段告知；`K:L-nn` 知道某条谎言；`K:public` 公共信息
-- `U:absent` 不在场；`U:concealed` 被隐瞒；`U:no_access` 无途径；`U:not_told` 没人告诉他
-- `I:CL-nn` 拿到该线索就能推出
+- `K:EV-nn` directly observed the event; `K:CL-nn` holds or has seen the clue; `K:C#@ST-nn` told by that character at that stage; `K:L-nn` knows the lie; `K:public` public knowledge
+- `U:absent` not present; `U:concealed` actively hidden; `U:no_access` no route exists; `U:not_told` others chose not to tell
+- `I:CL-nn` inferable once that clue is obtained
 
-这张表直接从各角色册第 7 节汇总。汇总时若出现某角色知道某事、但该事在所有 `EV` 的 `observable_by` 里都找不到他，就是知识越界，必须回改，不能在现场打补丁（K7）。
+This table is compiled from section 7 of every booklet. If a character is marked as knowing something, but no `EV.observable_by` includes them for it, that is a knowledge breach: fix it, never patch it live (K7).
 
-`F-01` 只允许责任人或直接目击者为 `K`，且该角色的册子里必须以 `must_conceal` 承载，不得作为公开文本。
+`F-01` may be `K` only for the responsible party or a direct witness, and their booklet must carry it as `must_conceal`, never as public text.
 
-### 1.4 主题锚定表 `theme_anchor[]`　**必填**
+### 1.4 Theme anchors `theme_anchor[]` — **required**
 
 | `theme_item` | `structural_role` | `carried_by_field` | `is_structural` | `use_notes` |
 |---|---|---|---|---|
-| {{主题词一}} | {{timeline / clue system / motive / relationships / secrets / solution}} | {{CFT 里真实存在的字段，如 F-07、CL.supports_fact}} | {{yes / no}} | {{出现在哪里、由谁提起}} |
-| {{主题词二}} | … | … | … | … |
-| {{主题词三}} | … | … | … | … |
+| {{item one}} | {{timeline / clue system / motive / relationships / secrets / solution}} | {{a real CFT field, e.g. F-07, CL.supports_fact}} | {{yes / no}} | {{where it appears, who invokes it}} |
+| {{item two}} | … | … | … | … |
+| {{item three}} | … | … | … | … |
 
-填写要求：
+Rules:
 
-- `carried_by_field` 必须写真实存在的字段名，不能写"体现在剧情里"。
-- 至少两行为 `yes`。若只有一行，说明主题是装饰性使用，须重新设计（V15）。
-- 第三行即便为 `no`，也要在 `use_notes` 写明它的明确用途。
+- `carried_by_field` must name a field that exists in the CFT. "Reflected in the story" is not a field.
+- At least two rows are `yes`. With only one, the themes are decorative and the design must change (V15).
+- The third row, even when `no`, states its concrete use in `use_notes`.
 
-这张表是"至少两个主题起结构作用"的事实凭证，不是只在报告里口头论证。评分检查三个主题是否被一致使用时，任何不一致都能定位到具体字段（K17）。
+This table is the evidence for "at least two structural roles" — a checkable fact, not a claim in the report. Any inconsistent theme usage can be located to a specific field (K17).
 
-### 1.5 谎言登记（引用）　**必填**
+### 1.5 Deception register (quoted) — **required**
 
-DM 必须知道哪句是设计好的假话，否则会在现场无意中确认它。
+The DM must know which statements are designed lies, or they will accidentally confirm one live.
 
 | `lie_id` | `speaker` | `claim` | `truth_ref` | `intent` | `first_told` | `exposed_by` | `believed_by` |
 |---|---|---|---|---|---|---|---|
-| L-{{nn}} | C{{x}} | {{假话原文，≤20 字}} | {{F-nn}} | {{protect_self / protect_other / avoid_blame / malice / panic}} | {{ST-nn}} | {{CL-nn}} | {{C ids}} |
+| L-{{nn}} | C{{x}} | {{the false statement, ≤20 words}} | {{F-nn}} | {{protect_self / protect_other / avoid_blame / malice / panic}} | {{ST-nn}} | {{CL-nn}} | {{C ids}} |
 
-从 CFT §8 原样抄入。`exposed_by` 里至少有一条线索是玩家能拿到的，否则这条谎言不可拆穿，不公平（K10）。
+Copied verbatim from CFT §8. At least one clue in `exposed_by` must be obtainable by players; an unexposable lie is unfair (K10).
 
-## 2. 开场布置 `starting_situation`　**必填**
+## 2. Starting situation `starting_situation` — **required**
 
-- 地点与时间：{{故事从何时何地开始}}
-- 在场角色各自的初始位置：{{逐个列出}}
-- 开局公共信息：{{所有玩家都知道的那一层}}
-- 发放材料清单：{{角色册 / 公共线索卡 / 场景说明 / 规则卡}}
-- 第一句话（DM 念白要点）：{{3–5 个要点，不写成段}}
+- Place and time: {{where and when play begins}}
+- Initial position of each character: {{list all}}
+- Opening public information: {{the layer every player knows}}
+- Materials handed out: {{booklets / public clue cards / setting notes / rules card}}
+- Opening narration points: {{3–5 points, not prose}}
 
-## 3. 阶段表 `stages[]`　**必填**
+## 3. Stages `stages[]` — **required**
 
 | `stage_id` | `stage_goal` | `duration_minutes` | `opens_clues` | `opens_events` | `end_condition` |
 |---|---|---|---|---|---|
-| ST-01 | {{本阶段要达成什么}} | {{整数}} | CL-{{nn}}… | EV-{{nn}}… | {{可观测的结束标志}} |
+| ST-01 | {{what this stage must accomplish}} | {{integer}} | CL-{{nn}}… | EV-{{nn}}… | {{observable end signal}} |
 | ST-02 | … | … | … | … | … |
 
-填写要求：
+Rules:
 
-- 阶段数 3–5 个，时长之和不得超过 `playtime_minutes`（V9）。少于 3 个，线索一次放完，玩家没有推理过程；多于 5 个，150 分钟内跑不完。
-- 每阶段至少开放一条线索，每条线索只在一个阶段开放（V12）。
-- `opens_events` 只能填 `scope = in_game` 的事件。
-- `end_condition` 必须是可观测的，"当所有玩家都表示没有新的要问"比"当讨论充分时"合格。
+- 3–5 stages; durations sum to no more than `playtime_minutes` (V9). Fewer than 3 releases everything at once and leaves no reasoning process; more than 5 will not fit 150 minutes.
+- Every stage opens at least one clue; every clue opens in exactly one stage (V12).
+- `opens_events` may contain only events with `scope = in_game`.
+- `end_condition` is observable: "every player has said they have no further questions" beats "when discussion feels complete".
 
-## 4. 信息披露时刻表　**必填**
+## 4. Clue release schedule — **required**
 
-| `clue_id` | 何时放出 | 触发条件 | 以何形式发放 | 谁可得 |
+| `clue_id` | released at | trigger | delivery form | accessible to |
 |---|---|---|---|---|
-| CL-{{nn}} | ST-{{nn}} | {{搜证点 / 事件触发 / NPC 转述 / 他人交出}} | {{放在哪里 / 谁来说}} | {{public / C{{x}} / 需交换}} |
+| CL-{{nn}} | ST-{{nn}} | {{search point / event / NPC / handed over}} | {{where placed / who says it}} | {{public / C{{x}} / requires trade}} |
 
-填写要求：
+Rules:
 
-- 与第 3 节 `opens_clues` 必须逐条一一对应，两处不一致就是矛盾（V12、K9）。
-- 至少有一条线索必须通过玩家之间交换才能拼出，否则全场没有互动压力。
-- `essential = yes` 的线索必须有至少两条独立获取路径，防止一次搜证失误导致全剧不可解（K12）。
+- One-to-one with `opens_clues` in section 3; any mismatch is a contradiction (V12, K9).
+- At least one clue can only be assembled through player-to-player exchange, or there is no interaction pressure.
+- Every clue with `essential = yes` has at least two independent access paths, so one failed search cannot make the game unsolvable (K12).
 
-## 5. 事件表 `events[]`　**必填**
+## 5. Events `events[]` — **required**
 
 | `event_id` | `scope` | `event_time` | `event_location` | `participants` | `observable_action` | `observable_by` | `establishes` | `branch_effect` |
 |---|---|---|---|---|---|---|---|---|
-| EV-{{nn}} | {{backstory / in_game}} | {{绝对时刻}} | {{地点}} | {{C ids}} | {{摄影机能拍到的动作，≤25 字}} | {{C ids / public / none}} | {{F-nn}} | {{可改的状态 / —}} |
+| EV-{{nn}} | {{backstory / in_game}} | {{absolute time}} | {{location}} | {{C ids}} | {{what a camera would record, ≤25 words}} | {{C ids / public / none}} | {{F-nn}} | {{state that may change / —}} |
 
-填写要求：
+Rules:
 
-- `observable_action` 要过"摄影机测试"：不带动机、不带判断、不带评价性形容词。
-- `observable_by` 填 `none` 表示这个事件不能支撑任何角色的知情，也就不能作为任何 `K:` 的来源。
-- 每个事件至少确立一条 `F`；确立不了任何事实的事件是装饰，应删除。
-- `branch_effect` 只对 `in_game` 事件填写，说明 DM 可改哪些状态（怀疑度、联盟、物品归属、信息披露）。它永远不得改动 `F-01…F-08`。
-- 背景事件必须严格按时间先后排列；游戏内事件按触发顺序排，不按钟点排（V3、K4）。
+- `observable_action` passes the camera test: no motives, no inferences, no judging adjectives.
+- `observable_by = none` means the event grounds no character's knowledge and can never source a `K:` cell.
+- Every event establishes at least one `F`; an event that establishes nothing is decoration — delete it.
+- `branch_effect` exists only for `in_game` events: which state the DM may change (suspicion, alliance, item ownership, disclosure). It may never change `F-01…F-08`.
+- Backstory events are in strict chronological order; in-game events are ordered by trigger, not clock time (V3, K4).
 
-## 6. 应对玩家决策的判定规则　**必填**
+## 6. Adjudicating player decisions — **required**
 
-### 6.1 行为类型与回应方式
+### 6.1 Action type → DM response
 
-| 玩家做了什么 | DM 怎么回应 |
+| Player action | DM response |
 |---|---|
-| 询问某个 NPC 或环境细节 | 只回答该阶段已开放线索范围内的可知部分 |
-| 提出一个不在 CFT 里的假设 | 不确认也不否定，把问题抛回给其他玩家 |
-| 要求搜查未开放的场所 | 允许尝试，结果只能是"没找到"或一条 `fallback_clue_id` |
-| 角色间私下结盟 | 允许，记录结盟状态，供结局判定使用 |
-| 直接指认责任人且说对了 | 不下场阻拦，要求他给出推理链；链上缺环节则不确认 |
-| 复述某条 `L-nn` 的假话 | 不要顺势确认；按 `exposed_by` 的线索进度决定是否显得可信 |
+| Asks about an NPC or environment detail | Answer only within clues already released this stage |
+| Proposes a hypothesis absent from the CFT | Neither confirm nor deny; return the question to the other players |
+| Demands to search an unopened location | Allow the attempt; the result is "nothing found" or a `fallback_clue_id` |
+| Characters form a private alliance | Allow it; record the alliance state for ending adjudication |
+| Names the responsible party and is right | Do not intervene; demand the reasoning chain; withhold confirmation if links are missing |
+| Repeats the claim of an `L-nn` | Never confirm it in passing; let credibility follow the progress of its `exposed_by` clues |
 
-### 6.2 三个救场预案　**必填**
+### 6.2 Three contingency plans — **required**
 
-- 玩家提前猜中真相：{{怎么处理。建议不否认，把重点转向"能否证明"与"其他人是否相信"}}
-- 全员卡住、无人推进：{{怎么处理。建议让某角色"偶然"获得一条 `fallback_clue_id`}}
-- 有人长时间不发言：{{怎么处理。建议用该角色的 `reasons_to_interact` 主动点名}}
+- Players guess the truth early: {{handling. Suggested: do not deny; shift the question to "can you prove it" and "do the others believe it"}}
+- Everyone stalls: {{handling. Suggested: let one character "stumble upon" a `fallback_clue_id`}}
+- One player stays silent: {{handling. Suggested: have someone approach them using their `reasons_to_interact`}}
 
-## 7. 结局判定　**必填**
+## 7. Ending adjudication — **required**
 
-### 7.1 结局表 `endings[]`
+### 7.1 Endings `endings[]`
 
 | `ending_id` | `name` | `priority` | `trigger_conditions` | `resolved_objectives` | `winner_ids` | `closing_points` |
 |---|---|---|---|---|---|---|
-| END-{{nn}} | {{结局名}} | {{从 1 起}} | {{仅用已记录状态}} | {{OBJ-nn}} | {{C ids 或留空}} | {{3–5 条要点}} |
+| END-{{nn}} | {{ending name}} | {{from 1}} | {{recorded state only}} | {{OBJ-nn}} | {{C ids or empty}} | {{3–5 bullet points}} |
 
-填写要求：
+Rules:
 
-- 结局数 2–4 个，且全部共享 `F-01…F-08`。多个结局只在后果上分岔，真相本身不随结局变化（V14）。
-- `trigger_conditions` 只能使用已记录状态：已公开的线索、公开指认、联盟、已达成目标、已披露秘密。不得引入新变量。
-- `priority` 给出全序；多个结局同时匹配时取编号最小者，手册里必须写明这条规则。
-- `winner_ids` 允许为空，但此时 `closing_points` 要说明为何没有赢家。
-- 每个 `OBJ` 至少在一个结局里被结算，每个结局至少结算一个目标（K16）。
+- 2–4 endings, all sharing `F-01…F-08`. Endings diverge in consequences, never in the truth (V14).
+- `trigger_conditions` use only recorded state: revealed clues, public accusations, alliances, achieved objectives, disclosed secrets. No new variables.
+- `priority` gives a total order; when several endings match, the lowest number wins, and the guide says so explicitly.
+- `winner_ids` may be empty; then `closing_points` must explain why there is no winner.
+- Every `OBJ` is resolved in at least one ending; every ending resolves at least one objective (K16).
 
-### 7.2 判定顺序 `winner_rule`　**必填**
+### 7.2 Decision order `winner_rule` — **required**
 
-固定三步，不得跳步：
+Three fixed steps, no skipping:
 
-1. 先定结局：比对 `trigger_conditions`，选出唯一匹配的 `ending_id`；同时匹配多个时按 `priority` 取最小者。
-2. 再核目标：逐个检查每个 `OBJ-nn` 的 `success_criteria` 是否达成，填入 7.3 表。
-3. 最后定胜者：按 `winner_ids` 宣布，并逐个说明谁达成、谁未达成、各自代价。
+1. Determine the ending: match `trigger_conditions`, select the unique `ending_id`; on multiple matches take the lowest `priority`.
+2. Check objectives: test each `OBJ-nn`'s `success_criteria` and fill table 7.3.
+3. Declare winners: per `winner_ids`, stating for each character who succeeded, who failed, and at what cost.
 
-### 7.3 个人目标结算表 `settlement[]`　**必填**
+### 7.3 Objective settlement `settlement[]` — **required**
 
-| 角色 | `objective_id` | 判据 | `judged_at` | 达成（是/否） | 由哪些线索或行为支撑 |
+| character | `objective_id` | criterion | `judged_at` | achieved (yes/no) | supported by |
 |---|---|---|---|---|---|
-| C1 | OBJ-{{nn}} | {{逐字复制 success_criteria}} | {{ST-nn / END-nn}} | {{判定结果}} | {{CL-nn / 具体行为}} |
+| C1 | OBJ-{{nn}} | {{success_criteria verbatim}} | {{ST-nn / END-nn}} | {{verdict}} | {{CL-nn / concrete action}} |
 | … | … | … | … | … | … |
 
-这张表是"每个人都要有输赢"的落地凭证。没有它，"多重结局"就只是三个不同的结尾段落，个人目标也永远无法结算（B5、K16）。
+This table is the evidence that every player has a stake in the outcome. Without it, "multiple endings" is just three closing paragraphs and personal objectives can never be settled (B5, K16).
 
-## 8. DM 公平性红线　**必填**
+## 8. DM fairness lines — **required**
 
-- 不得凭空给出 CFT 里没有的线索。
-- 不得因某玩家表现好而提前或延后发放线索，节奏只按第 4 节执行。
-- 不得替玩家做推理，只能回答"是 / 否 / 无法判断"。
-- 不得主动确认任何 `L-nn` 的假话；也不要主动拆穿，拆穿须由 `exposed_by` 的线索自然完成。
-- 不得在结局判定后修改判据。
-- 若玩家发现手册内部矛盾：以 1.1、1.2 的 CFT 原文为准，当场记录，赛后按变更流程回改对应文档，不得现场改规则圆场。
+- Never introduce a clue absent from the CFT.
+- Never release clues early or late because a player is doing well; pacing follows section 4 only.
+- Never reason for the players; answer only "yes / no / cannot determine".
+- Never confirm an `L-nn` claim proactively; never expose it proactively either — exposure happens through its `exposed_by` clues.
+- Never change a criterion after adjudication.
+- If players find an internal contradiction: sections 1.1 and 1.2 (CFT verbatim) prevail; record it live, repair the affected documents afterwards via the change protocol, never patch rules mid-game.
 
 ---
 
-## 交付前自检（逐条回答"是/否"，出现"否"必须回改；括号内为对应检查项）
+## Pre-delivery self-check (answer yes/no; any "no" must be fixed; check IDs in parentheses)
 
-1. 第 1.1、1.2 节的内容是否与 CFT 逐字一致、没有任何改写？（K1）
-2. 第 4 节列出的每条线索，是否都在第 3 节某个 `opens_clues` 里出现过，且只出现一次？（V12、K9）
-3. 第 1.3 知识矩阵是否等于各角色册第 7 节的并集？（K7、K14）
-4. 每个 `trigger_conditions` 是否都能用前文已记录的状态判定？（K16）
-5. 每个 `success_criteria` 是否都能被明确判定为达成或未达成？（K16）
-6. 是否有至少一条线索必须靠玩家之间交换才能拼出？（B5）
-7. 每个角色在 7.3 结算表里是否都有一行？（K16）
-8. 本手册里有没有混进只该出现在某位玩家角色册里的私密信息？（K14）
-9. `input_echo` 的十行是否与用户输入逐字一致？（V16）
+1. Are sections 1.1 and 1.2 verbatim copies of the CFT, with no rewriting? (K1)
+2. Does every clue in section 4 appear in exactly one `opens_clues` in section 3? (V12, K9)
+3. Does the knowledge matrix in 1.3 equal the union of section 7 across all booklets? (K7, K14)
+4. Can every `trigger_conditions` be judged from state recorded earlier in this guide? (K16)
+5. Can every `success_criteria` be judged as achieved or not? (K16)
+6. Is at least one clue only assemblable through player exchange? (B5)
+7. Does every character have a row in the 7.3 settlement table? (K16)
+8. Does this guide contain private information that belongs only in one player's booklet? (K14)
+9. Do the ten `input_echo` rows match the user input exactly? (V16)
