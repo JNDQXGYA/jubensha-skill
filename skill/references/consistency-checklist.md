@@ -1,7 +1,7 @@
 ---
 asset: consistency-checklist
 owner: P2
-version: 0.2
+version: 0.3
 status: active
 used-by: skill/SKILL.md (final stage)
 ---
@@ -174,7 +174,7 @@ Use §2's evidence columns to identify checks affected by each changed fact, fie
 ## 4. Iteration rule
 
 - After the initial pass, allow up to two repair rounds and apply each class's re-run scope. Carry forward unaffected PASS rows.
-- If a FIX remains, simplify the design within the schema gates, regenerate from the affected stage and run K1–K17 once more.
+- If a FIX remains, simplify the design within the input constraints and schema gates, regenerate from the affected stage and run K1–K17 once more.
 - Output the game only when all 17 rows are PASS. Keep the evidence table and any unresolved FIX rows in the QA output.
 
 ## 5. Output table
@@ -191,10 +191,10 @@ Ship only when every row is `PASS` and the `action` column is empty.
 
 ## 6. Block to paste into SKILL.md
 
-P1: paste this block into the workflow as the final stage, after the solution is written and before the package is output. Stage C is provisional until P1 confirms the final workflow number. Keep the file names exactly as written.
+P1 has placed this block at Stage 7 of SKILL.md. Keep the file names exactly as written.
 
 ```
-## Stage C — Consistency pass (mandatory, no output before it passes)
+## Stage 7 — Consistency pass (mandatory, no output before it passes)
 
 1. Read the full filled Canonical Facts Table (CFT), its digest and
    the rules in references/canonical-facts-schema.md.
@@ -215,12 +215,14 @@ P1: paste this block into the workflow as the final stage, after the solution is
    affected documents and re-run related checks.
 6. Update the table after each re-run and carry forward unaffected PASS rows.
    After up to two repair rounds, if any FIX remains, simplify the design
-   within schema gates, regenerate from the affected stage and run K1–K17 again.
+   within the input constraints and schema gates, regenerate from the affected stage and run K1–K17 again.
 7. Output the final game only when all 17 rows are PASS. If any remains FIX,
    output the QA table with the unresolved evidence and actions.
 ```
 
 P1 integration points:
+
+- In SKILL.md Stage 7, this block is run alongside an Input Constraint Gate. Both reviews share the same two repair rounds and the single final simplification; Class B always reruns all 17 checks (SKILL.md Stage 7).
 
 - Confirm the final stage number and place the QA table before game output. Keep CFT, QA evidence and clue metadata in DM-facing material.
 - Pass the full CFT and the generated documents into the final stage. Use the digest handoff in schema §19/§21B: the §16 digest at every generation stage, the full CFT at final QA.
