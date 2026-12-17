@@ -25,6 +25,6 @@ The ending tree and personal objectives are fixed before any booklet is written.
 
 ### Portability and unseen inputs
 
-The staged workflow keeps each generation task focused. A short facts digest and the relevant table rows accompany each drafting step, and templates provide a concrete structure for the document being written. This reduces how much context a general-purpose instruction model of approximately 70B parameters or fewer must reconcile at once. Final QA restores the full fact context so it can compare across documents. This is a design choice whose effectiveness still needs evaluation in model runs.
+Each drafting stage receives the verbatim Facts Digest, the relevant registry records and any template it needs. This limits how much context a general-purpose instruction model of approximately 70B parameters or fewer must reconcile at once. Final QA compares the drafts with the full CFT. A separate input check requires evidence for each constraint because even a consistent game can violate a user exclusion. Model runs are still needed to evaluate this design.
 
 The Skill accepts input in any language and uses English for the game and its QA evidence. Stable field names and identifiers link each output to the same records. For an unseen input, the Skill builds a fresh CFT from the supplied setting and constraints. The three theme items stay fixed, while the case, people and routes to evidence are designed afresh.

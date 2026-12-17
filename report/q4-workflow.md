@@ -7,14 +7,14 @@ owner: P1
 
 ### Generation Workflow
 
-The workflow has eight stages, from input validation through mandatory QA. Each stage hands off an explicit artefact. The fact table is frozen before any prose is drafted, and the game reaches the host only after the last consistency check passes.
+The workflow has eight stages. Each passes an explicit artefact to the next. The host receives the game only when consistency and input checks both pass.
 
 ```
 0 Input parsing and validation
   | invalid --> request correction
   | dependency missing or stale --> pause
   v
-1 Canonical facts construction (including endings and objectives)
+1 Canonical facts construction
   | V1-V16 fail --> revise affected rows and revalidate at 1
   | failure after retry --> report failed gates
   | all pass --> freeze facts and digest
@@ -37,11 +37,11 @@ The workflow has eight stages, from input validation through mandatory QA. Each 
   | exhausted drafting retry --> report failure
   |
   v
-7 Mandatory consistency QA (K1-K17)
-  | FIX --> repair by class at affected stage --> required recheck at 7
-  | FIX after two repair rounds --> simplify, regenerate and recheck all
-  | unresolved FIX --> report evidence and stop
-  | all pass --> output validated game
+7 Mandatory consistency QA (K1-K17 and input constraints)
+  | either fails --> repair by class --> recheck at 7
+  | FIX after two rounds --> simplify once, regenerate, recheck both fully
+  | unresolved --> report evidence and stop
+  | both pass --> deliver game
 ```
 
 ### Validate and freeze
@@ -56,10 +56,12 @@ Stage 2 maps facts to documents and audiences, identifies the evidence the solut
 
 Stage 3 fills the booklet template once per player from that player's opening knowledge, secrets and objectives. Stage 4 fills the clue template and separates observation text from DM metadata. Stage 5 fills the host template, including the briefing, release schedule and settlement rules. Stage 6 writes the solution from obtainable evidence. A defective plan or draft gets one local correction per stage. Across Stages 2–6, a fact defect can send the flow back to Stage 1 once. After revalidation, Stage 2 is repeated and dependent drafts are regenerated.
 
-The schedule tells the host when to record clue receipt and what to record at an objective checkpoint. QA can check those instructions and possible outcomes against the CFT before the game is played.
+The host records actual clue receipts and objective evidence during play. QA checks the recording instructions in advance.
 
 ### Review and deliver
 
-Stage 7 reads the complete CFT, digest, Checklist and all drafts. It follows the Checklist's QA handoff, running K1–K17 across four batches and recording one PASS or FIX row per check with evidence in English. A correction to an existing canonical fact requires regeneration of its dependent documents and a full recheck. Other defects follow their specified scope, and registered deception is evaluated with its exposure path intact. After two repair rounds, any remaining failures trigger a bounded simplification and a final full review.
+Stage 7 reads the complete CFT, digest, Checklist and all drafts. Checklist section 6 requires four batches covering K1–K17, each check with its own PASS or FIX and supporting evidence. The Input Constraint Map records evidence from the game for each requirement and default. Both reviews share two repair rounds.
+
+Class A repairs document errors and repeats failed and related checks. Class B corrects canonical facts, revalidates gates, refreshes the digest, regenerates dependent drafts and repeats all checks. Class C preserves verified lies and checks their exposure paths. Class D supplies missing facts, updates dependencies and repeats affected checks. Each round combines recheck scopes and verifies the map again. Persistent failures trigger one constrained simplification, regeneration and full review.
 
 An unresolved failure produces the QA evidence and stops the run. When all checks pass, the host receives the validated English guide, booklets, clue cards and solution. The CFT, digest and QA evidence stay with the host's run records. Players receive their own materials and clues as they are released.
