@@ -83,5 +83,14 @@ A checklist file alone scores nothing — the Skill must *execute* it (brief §7
 - The v1.0 final generation is **executed by P6 (runner) with P1 (Skill owner) present**, not by R8. R8 only verifies, archives, and packages. If the run fails at D5, P6/P1 fix forward — assembly is never blocked.
 - The `v1.0-skill` tag guarantees the submitted game is reproducible from the submitted Skill.
 
+
+## D-13 Language Policy (ratified by R1, amended)
+- The entire Skill — `SKILL.md`, `references/`, and `assets/` templates — is written in **English**. P3 already rewrote all three templates in English (commits `e53d6f5`, `8a07869`), and the generated game follows the templates, so the game is produced in English as well.
+- Rationale: the brief, the report, the input contract, and the teaching team's unseen run are all English; a single language removes an entire class of portability and consistency risks.
+- The model must accept user input regardless of its language, but must **not translate field names or CFT IDs**; only narrative prose follows the template language (English).
+- The report (Submission 1) is entirely English; no amendment needed there.
+
 ## Change Log
+- **v2.1 (R1, adjudication #1):** ratified P2's section-ID system (`GF/EV/C/REL/SEC/L/OBJ/CL/ST/END/K/TA/IN`, facts as `F-nn`) as the official interface, superseding the literal "F13/F14" wording in D-10. D-10's intent (endings + objective adjudication as frozen facts) remains binding; the authoritative ID grammar is `canonical-facts-schema.md` §20.
+- **v2.1 (R1, adjudication #2, amended):** language policy D-13 — entire Skill in English (P3 template rewrite ratified; supersedes the earlier zh-template draft of this clause before it was ever pushed); P1 must restate it in SKILL.md so the unseen run behaves identically.
 - **v2 (R1):** aligned plan with marking scheme — added D-2 rule 4 (multiple endings), D-6 portability run, D-9 report ownership/word budget, D-10 P1↔P2 QA-stage interface + F13/F14 + host-guide Endings, D-11 field-coverage test matrix + after-fix re-run, D-12 final-run executor split; updated D-7 ownership table.
