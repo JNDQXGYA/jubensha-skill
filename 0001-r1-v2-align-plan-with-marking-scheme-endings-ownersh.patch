@@ -1,0 +1,385 @@
+From 555b7e27c89ba236cd58a3884838c148f5c482df Mon Sep 17 00:00:00 2001
+From: R1 Architect <r1@group.local>
+Date: Thu, 10 Dec 2026 19:18:48 +0800
+Subject: [PATCH] [r1] v2: align plan with marking scheme (endings ownership,
+ QA call point, report owners, field coverage, portability, re-test, final-run
+ split)
+
+---
+ DECISIONS.md                   | 86 ++++++++++++++++++--------------
+ README.md                      | 90 ++++++++++++----------------------
+ docs/compliance-checklist.md   | 47 ++++++++++--------
+ report/q1-design-philosophy.md |  8 +++
+ report/q3-concept.md           |  8 +++
+ report/q4-workflow.md          |  8 +++
+ report/q5-consistency.md       |  8 +++
+ 7 files changed, 138 insertions(+), 117 deletions(-)
+ create mode 100644 report/q1-design-philosophy.md
+ create mode 100644 report/q3-concept.md
+ create mode 100644 report/q4-workflow.md
+ create mode 100644 report/q5-consistency.md
+
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 355aa14..1c16f3b 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -1,23 +1,19 @@
+ # DECISIONS — Central Decision Register (Single Source of Truth)
+ 
+-> Owner: R1 (Architect). Ratified at D0; **interface freeze** takes effect at the end of Stage 1 (file paths, schema field names, anchors `q1…q7 / a1…a4 / b1…b6`, input contract fields). After the freeze, any change requires an issue → R1 approval → an entry in the Change Log at the bottom of this file.
++> Owner: R1 (Architect). Version 2 — aligned with the assignment brief's marking scheme (see Change Log). Ratified at D0; **interface freeze** at end of Stage 1 (D2): file paths, schema field names, anchors `q1…q7 / a1…a4 / b1…b6`, input contract fields. After freeze: issue → R1 approval → entry in Change Log.
+ 
+ ## D-1 Theme Set
+-
+ - **Selected: Set 9 — Running Track / Star Chart / Forgiveness**
+-- Backup (used only if the whole group overrules Set 9 by majority): Set 12 — Transfer Student / Pendulum / An Apology Owed.
+-- Rationale: the three items map naturally onto three different scoring surfaces — Running Track → timeline / lap pacing / alibi checking; Star Chart → clue system (coordinates, codes, position encoding); Forgiveness → motive and core emotional conflict. At least two structural roles are therefore satisfied by construction; the game needs no supernatural elements, keeps fairness high, and is friendly to a ≤70B general-purpose LLM.
+-
+-## D-2 Three Iron Rules of the Skill Design
++- Backup (only by whole-group majority overrule): Set 12 — Transfer Student / Pendulum / An Apology Owed.
++- Rationale: the three items map onto three different scoring surfaces — Running Track → timeline/lap pacing/alibi checking; Star Chart → clue system (coordinates, codes, position encoding); Forgiveness → motive and core emotional conflict. ≥2 structural roles satisfied by construction; no supernatural elements; high fairness; friendly to a ≤70B general-purpose LLM.
+ 
++## D-2 Four Iron Rules of the Skill Design
+ 1. **Facts first.** Canonical facts (central truth, motive, method/mechanism, timeline, incident time & location, knowledge boundaries, clue ownership) are frozen *before* any prose is written. All later documents cite these facts.
+-2. **Knowledge-boundary matrix drives character booklets.** For every character, three mandatory columns: *Knows / Does not know / Can reasonably infer*.
+-3. **Solvability is built in.** Every important clue records: when it becomes available, who can access it, which conclusion it supports, and whether it is reliable, incomplete, misleading, or deliberately false. The final solution must never depend on information players cannot obtain.
++2. **Knowledge-boundary matrix drives character booklets.** Every character has three mandatory columns: *Knows / Does not know / Can reasonably infer*.
++3. **Solvability is built in.** Every important clue records: when available, who can access it, which conclusion it supports, and whether it is reliable, incomplete, misleading, or deliberately false. The final solution never depends on unobtainable information.
++4. **Endings are designed, not improvised.** The ending tree (`EN1..ENk` with triggers) and the per-character objective-adjudication rules are frozen as canonical facts *before* prose, and the host guide must give the DM explicit rules for (a) which ending occurred, (b) which objectives were achieved, (c) which player(s) succeeded. (Brief: "Design Requirement: Multiple Endings".)
+ 
+ ## D-3 Input Contract
+-
+-The teaching team only tests fields the documentation claims to support, and may change any supported field. Therefore: few required fields, robust defaults for everything else.
+-
+ | Field | Required | Accepted values | Default when missing |
+ |---|---|---|---|
+ | `theme_items` | yes | the three fixed items of Set 9 | constant |
+@@ -32,44 +28,60 @@ The teaching team only tests fields the documentation claims to support, and may
+ | `special_requirements` | no | free text | none |
+ 
+ ## D-4 Technology Stack
+-
+-- Deliverables are pure Markdown (GFM dialect). No programming-language runtime, no packages, no executable components anywhere in the submission.
+-- Auxiliary scripts, if any, live only in `tools/` and **never enter the submission package**; the Skill directory must not depend on them.
++- Deliverables are pure Markdown (GFM). No runtime, no packages, no executables anywhere in the submission.
++- Auxiliary scripts, if any, live only in `tools/` and **never enter the submission package**.
+ - DOCX export (if required): `pandoc >= 3` only.
+-- Images: prohibited in both the Skill and the report; use text descriptions instead (compliance + usable by a text-only LLM).
++- Images prohibited in Skill and report; use text descriptions.
+ 
+ ## D-5 Naming, Anchors, and Versions
+-
+ - File names: kebab-case. Markdown headings start at `##` (`#` reserved for R8's assembled report).
+-- Report anchors: `q1…q7`, `a1…a4`, `b1…b6`. R8 assembles strictly by anchor.
+-- Git tags: `v0.1-skill` (Stage D3 start), `v1.0-skill` (used for the final generation), `final-submission` (D5).
++- Report anchors: `q1…q7`, `a1…a4`, `b1…b6`.
++- Git tags: `v0.1-skill` (D3), `v1.0-skill` (final generation), `final-submission` (D5).
+ 
+-## D-6 Items Resolved (previously pending)
+-
+-- **AI-assistance policy (recorded default; revise only if the course states otherwise):** all text inside `skill/` is written and owned by the group; AI tools may assist with brainstorming and evaluation drafting, but every submitted sentence is human-reviewed and owned by the group; a short disclosure appendix is added to the report.
+-- **Report format:** Markdown master (`report/main.md`); export to DOCX via `pandoc >= 3` at submission time if the course portal requires it. Word count 2,500–4,000 (excluding the generated game), counted on the Markdown master.
+-- **Reference model for running the Skill:** primary `Llama-3.3-70B-Instruct` (≤70B general-purpose instruction model); fallback `Qwen2.5-32B-Instruct`. Every run logs the exact model name in `runs/log-*.md`; the Skill itself must remain model-agnostic.
++## D-6 Reference Model and Portability Evidence
++- Primary run model: `Llama-3.3-70B-Instruct` (fits "approximately 70B or fewer"); fallback `Qwen2.5-32B-Instruct`. Note: models *larger* than 70B (e.g. 72B-class) are out of scope — do not use them as the reference.
++- Every run logs the exact model name in `runs/log-*.md`; the Skill itself remains model-agnostic.
++- **Portability evidence:** at least one generation is re-run with a *second* ≤70B model and the outcome recorded in the report (supports A4 portability).
+ 
+ ## D-7 Directory Structure and File Ownership
+-
+ | Path | Owner | Content |
+ |---|---|---|
+-| `DECISIONS.md`, `docs/glossary.md`, `docs/compliance-checklist.md` | R1 | this register; ≥40-term glossary; D-section compliance checklist |
+-| `skill/SKILL.md` | P1 | Q1 design philosophy + Q4 staged workflow |
+-| `skill/references/consistency-checklist.md`, `skill/references/canonical-facts-schema.md` | P2 | Q5 consistency procedures + fact-table schema |
+-| `skill/assets/*.md` (3 templates) | P3 | character booklet / host guide / clue card templates |
++| `DECISIONS.md`, `docs/glossary.md`, `docs/compliance-checklist.md` | R1 | this register; ≥40-term glossary; compliance checklist |
++| `skill/SKILL.md` | P1 | Q1 design philosophy + Q4 staged workflow, incl. a "design the ending tree" stage and a final QA stage that invokes the consistency checklist |
++| `skill/references/consistency-checklist.md`, `skill/references/canonical-facts-schema.md` | P2 | Q5 procedures; schema includes **F13 endings** and **F14 objective-adjudication rules** (see D-10) |
++| `skill/assets/*.md` (3 templates) | P3 | templates; **host-guide template contains an Endings section** (see D-10) |
+ | `docs/concept.md`, `final/input.md` | P4 | Q3 concept + final input (Set 9) |
+-| `docs/evaluation-plan.md`, `docs/rubric.md`, `tests/input-{1,2,3}.md` | P5 | evaluation plan, B1–B6 rubric, ≥3 test inputs |
+-| `runs/log-*.md`, `docs/failure-analysis.md` | P6 | run logs + five-part failure analysis |
+-| `report/q2-fun.md`, `report/q7-usage.md` | P7 | Q2 fun mechanisms + Q7 usage guide |
+-| `report/main.md`, `report/q6-evaluation.md`, `final/` assembly | R8 | assembly, final v1.0 run, packaging |
++| `docs/evaluation-plan.md`, `docs/rubric.md`, `tests/input-{1,2,3}.md` | P5 | plan + B1–B6 rubric + inputs; **field-coverage rule (D-11)** |
++| `runs/log-*.md`, `docs/failure-analysis.md` | P6 | run logs + five-part failure analysis, incl. **after-fix re-run (D-11)** |
++| `report/q1-design-philosophy.md`, `report/q4-workflow.md` | P1 | report drafts, 450–600 words each (see D-9) |
++| `report/q3-concept.md` | P4 | report draft, 450–600 words |
++| `report/q5-consistency.md` | P2 | report draft, 450–600 words |
++| `report/q2-fun.md`, `report/q7-usage.md` | P7 | report drafts, 450–600 words each |
++| `report/q6-evaluation.md`, `report/main.md` | R8 | assembly only; R8 does **not** author substance |
++| `final/` generation execution | P6 + P1 | the v1.0 run is *executed* by P6/P1 (see D-12) |
+ 
+ ## D-8 Unseen-Test Guardrails (protects component C)
++- No concrete story content inside `skill/` — process instructions and generic templates only. Story material lives in `final/` and `runs/`.
++- Templates contain placeholders only: no named characters, places, or plots.
++- Defaults stay permissive (D-3) so any valid unseen input yields a genuinely new game (substantially identical output → 0 for C).
+ 
+-- No concrete story content may exist inside `skill/` — only process instructions and *generic* templates. All story material lives in `final/` and `runs/`.
+-- Templates must not contain named characters, places, or plots; placeholders only.
+-- The input contract (D-3) keeps defaults permissive so any valid unseen input produces a genuinely new game (substantially identical output → 0 for C).
++## D-9 Report Ownership and Word Budget
++The report is a separate deliverable (brief §8, §9). Each question has a **draft owner** (D-7) who writes `report/q*.md` in English; R8 assembles by anchor and only trims to the 2,500–4,000 word limit. Budget per section: q1–q5 and q7 ≈ 450–600 words; q6 ≈ 700–900 words (it must document ≥3 runs and a retained failure).
+ 
+-## Change Log
++## D-10 P1↔P2 Joint Interface: the QA Stage (protects A2)
++A checklist file alone scores nothing — the Skill must *execute* it (brief §7.1, §11 A2). Joint DoD:
++1. P2 writes `consistency-checklist.md` as **executable checks**, one row per item: `check | evidence to compare (F# vs document) | pass criterion | fix target file & re-run scope`. Coverage: all 15 A2 surfaces (truth, timing, method, locations, relationships, knowledge, boundaries, clue ownership, deliberate lies, red herrings, solution self-containment, booklet↔host-guide, booklet↔solution, theme consistency, ending adjudicability).
++2. P2 delivers P1 a **paste-ready QA-stage text block** that walks every checklist item and requires a PASS/FIX table as output.
++3. P1 embeds that block as the final stage of `SKILL.md` and references the checklist file by name.
++4. P2's schema provides fields **F13** (`EN1..ENk`: trigger / winners / objective adjudication) and **F14** (per-character objective-adjudication rules); P3's host-guide template carries the matching Endings section with the DM's three determination rules.
+ 
+-(Interface freeze: end of Stage 1 / D2. Format: date / proposer / change / approver / affected files.)
++## D-11 Evaluation Matrix, Re-test, and Field Coverage (protects A3/B/C)
++- Every optional field the contract claims to support (D-3) is **varied at least once** across `tests/input-{1,2,3}.md`, and at least one input leaves the campus setting (mirrors the brief's own unseen example changing setting/tone/difficulty). Supporting a field = promising it (brief §5.1).
++- The five-part failure analysis (brief Q6) is only complete with item 5 — "whether the change improved later generations": after the Skill is revised to v1.0, **re-run the same failing input** and record a before/after comparison in `runs/` and `docs/failure-analysis.md`.
++
++## D-12 Final-Run Execution vs Acceptance (de-risks the R8 single point)
++- The v1.0 final generation is **executed by P6 (runner) with P1 (Skill owner) present**, not by R8. R8 only verifies, archives, and packages. If the run fails at D5, P6/P1 fix forward — assembly is never blocked.
++- The `v1.0-skill` tag guarantees the submitted game is reproducible from the submitted Skill.
++
++## Change Log
++- **v2 (R1):** aligned plan with marking scheme — added D-2 rule 4 (multiple endings), D-6 portability run, D-9 report ownership/word budget, D-10 P1↔P2 QA-stage interface + F13/F14 + host-guide Endings, D-11 field-coverage test matrix + after-fix re-run, D-12 final-run executor split; updated D-7 ownership table.
+diff --git a/README.md b/README.md
+index 317a181..eceea6d 100644
+--- a/README.md
++++ b/README.md
+@@ -2,10 +2,10 @@
+ 
+ 自然语言处理小组作业：设计一个**可复用的 LLM Skill**（纯 Markdown 指令 + 静态资源，禁止任何代码/API/插件），输入结构化参数后生成一份 **4–6 人剧本杀完整可玩包**，并能在 unseen 输入下泛化生成新游戏。
+ 
+-## 锁定决策（详见 docs/DECISIONS.md）
++## 锁定决策（详见 docs/DECISIONS.md，v2 已对齐评分条目）
+ 
+ - **主题套装：Set 9 — Running Track / Star Chart / Forgiveness**（备选 Set 12）
+-- 交付物：小组报告（Q1–Q7，英文，2500–4000 词）、Skill 目录（仅 `SKILL.md` + `references/` + `assets/`）、最终输入 + 由 Skill 实跑的完整游戏
++- 交付物：小组报告（Q1–Q7，英文，2,500–4,000 词）、Skill 目录（仅 `SKILL.md` + `references/` + `assets/`）、最终输入 + 由 Skill 实跑的完整游戏
+ - 评分：A 设计报告 35 / B 提交游戏 30 / C unseen 30 / D 合规 5
+ - **合规红线：Skill 目录内严禁可执行代码、脚本、API、插件；辅助脚本只能放 `tools/`，绝不进入提交包。**
+ 
+@@ -13,75 +13,45 @@
+ 
+ ```text
+ jubensha-skill/
+-├── README.md                  # 本文件
+-├── CONTRIBUTING.md            # 分支 / PR / 变更流程
+-├── .gitignore
+-├── DECISIONS.md               # 中央决策与接口冻结记录（唯一事实源）
+-├── docs/
+-│   ├── glossary.md            # 术语表（≥40 词条，持续扩充）
+-│   ├── compliance-checklist.md# D 部分技术合规自查表
+-│   ├── concept.md             # Q3 概念与主题设计（P4）
+-│   ├── evaluation-plan.md     # Q6 评估方案（P5）
+-│   └── failure-analysis.md    # 失败案例分析（P6）
+-├── skill/                     # ===== 提交物 2：Skill 目录 =====
+-│   ├── SKILL.md               # 主控流程 Q1/Q4（P1）
+-│   ├── references/
+-│   │   ├── consistency-checklist.md   # Q5 检查清单（P2）
+-│   │   └── canonical-facts-schema.md  # 事实表 schema（P2）
+-│   └── assets/
+-│       ├── character-booklet-template.md
+-│       ├── host-guide-template.md
+-│       └── clue-card-template.md
+-├── report/                    # ===== 提交物 1：报告（英文）=====
+-│   └── main.md                # R8 按 q1…q7 / a1…a4 / b1…b6 锚点汇编
+-├── tests/                     # Q6 测试输入（P5）
+-│   ├── input-1.md
+-│   ├── input-2.md
+-│   └── input-3.md
+-├── runs/                      # 运行日志（P6），不进提交包也可，留档用
+-├── final/                     # ===== 提交物 3：最终输入 + 生成游戏 =====
+-│   ├── input.md
+-│   └── generated-game/
+-└── tools/                     # 内部辅助脚本（禁止进入提交包）
++├── README.md / CONTRIBUTING.md / .gitignore
++├── DECISIONS.md               # 中央决策寄存器 v2（R1，唯一事实源）
++├── docs/                      # glossary(R1) / compliance(R1) / concept(P4) / evaluation(P5) / failure(P6)
++├── skill/                     # 提交物2：SKILL.md(P1) + references(P2) + assets(P3)
++├── report/                    # 提交物1：q1(P1) q2(P7) q3(P4) q4(P1) q5(P2) q6(R8) q7(P7) + main(R8)
++├── tests/  runs/  final/  tools/
+ ```
+ 
+ ## 八人分工（文件所有权制：只写自己名下文件）
+ 
+ | 人 | 角色 | 名下文件 | 交付物 |
+ |---|---|---|---|
+-| R1 | 架构师/主持人 | `DECISIONS.md`、`docs/glossary.md`、`docs/compliance-checklist.md` | 接口冻结、术语表、合规清单 |
+-| P1 | Skill 主控 | `skill/SKILL.md` | Q1 设计哲学 + Q4 分阶段工作流 |
+-| P2 | 一致性内核 | `skill/references/consistency-checklist.md`、`canonical-facts-schema.md` | Q5 实体：检查清单 + 事实表 schema |
+-| P3 | 模板工程师 | `skill/assets/` 三个模板 | 角色册 / 主持指南 / 线索卡模板 |
+-| P4 | 概念设计师 | `docs/concept.md`、`final/input.md` | Q3 概念 + 最终输入 |
+-| P5 | 评估设计师 | `docs/evaluation-plan.md`、`tests/input-{1,2,3}.md` | 评估方案 + ≥3 测试输入 |
+-| P6 | 测试与失败分析 | `runs/log-*.md`、`docs/failure-analysis.md` | 实跑日志 + 五段式失败分析 |
+-| P7 | 报告写作 | `report/q2-fun.md`、`report/q7-usage.md` | Q2 乐趣机制 + Q7 使用指南 |
+-| R8 | 装配与合规 | `report/q6-evaluation.md`、`report/main.md`、`final/` 总装 | v1.0 实跑、汇编、合规全绿 |
+-
+-> P7 的 q1/q3/q4/q5 章节由对应角色（P1/P4/P1/P2）在 `report/` 下以同名锚点提供素材稿，R8 统一汇编。
++| R1 | 架构师 | `DECISIONS.md`、`docs/glossary.md`、`docs/compliance-checklist.md` | 接口冻结、术语表、合规清单（v2 已补多结局/QA 调用点/字段覆盖） |
++| P1 | Skill 主控 | `skill/SKILL.md`、`report/q1-design-philosophy.md`、`report/q4-workflow.md` | Q1+Q4（含"设计结局树"阶段、调用 checklist 的 QA 阶段）；q1/q4 报告稿各 450–600 词 |
++| P2 | 一致性内核 | `skill/references/*.md`、`report/q5-consistency.md` | Q5 实体：可执行检查清单（15 面 A2 全覆盖）+ schema（**F13 结局 / F14 目标判定**）+ 给 P1 的可粘贴 QA 文本；q5 报告稿 450–600 词 |
++| P3 | 模板工程师 | `skill/assets/` 三个模板 | 角色册 / **host guide（含 Endings 节，DM 三判定规则）** / 线索卡模板 |
++| P4 | 概念设计师 | `docs/concept.md`、`final/input.md`、`report/q3-concept.md` | Q3 概念 + 最终输入 + q3 报告稿 |
++| P5 | 评估设计师 | `docs/evaluation-plan.md`、`docs/rubric.md`、`tests/input-{1,2,3}.md` | 评估方案 + B1–B6 rubric + 3 个测试输入（**每个支持字段至少变一次，≥1 组非校园**） |
++| P6 | 测试与失败分析 | `runs/log-*.md`、`docs/failure-analysis.md` | 实跑日志（记模型名，≤70B）+ 五段式失败分析（**含改后同输入复跑对比**） |
++| P7 | 报告写作 | `report/q2-fun.md`、`report/q7-usage.md` | Q2/Q7 报告稿各 450–600 词 |
++| R8 | 装配与合规 | `report/q6-evaluation.md`、`report/main.md`、`final/` 验收归档 | 只统稿与验收；**最终实跑由 P6+P1 执行**（DECISIONS D-12） |
+ 
+ ## 协作规约速览（详见 CONTRIBUTING.md 与 DECISIONS.md）
+ 
+-- 分支：`main` 受保护；每人 `feat/<角色>-<文件名>`；PR 合并；禁止 force push。
+-- 版本（tag）：`v0.1-skill` → `v1.0-skill` → `final-submission`。
+-- 接口三层：文件路径 / `canonical-facts-schema.md` 字段名 / 章节锚点 `q1…q7`。阶段 1 结束后冻结，改动须 issue → R1 批准。
+-- 合并唯一负责人：R8；其余人只在自己分支改自己名下文件。
+-- 结对复核：P1↔P2、P3↔P4、P5↔P6、R1↔R8。
++- 分支：`main` 受保护；`feat/<角色>-<文件名>`；PR 合并；配对方 review（P1↔P2、P3↔P4、P5↔P6、R1↔R8）。
++- tag：`v0.1-skill` → `v1.0-skill` → `final-submission`。
++- 接口三层：文件路径 / schema 字段名（P2 唯一事实源）/ 锚点 `q1…q7`。D2 末冻结，改动须 issue → R1 批准。
+ - 站会三句：改了哪个名下文件 / 是否有接口变更请求 / 是否被阻塞。
+ 
+-## 快速开始
++## 节奏
+ 
+-```bash
+-git clone <repo-url>
+-cd jubensha-skill
+-git checkout -b feat/<你的角色>-<文件名>
+-# 只写你名下的文件，完成一个逻辑单元就提 PR，配对方 review
+-```
++- **D0（半天，共同）**：走查 DECISIONS v2；确认课程 AI 披露政策；切分支对号入座。
++- **D1–D2（并行写文件）**：八人各写名下文件（含各自 report/q*.md 初稿）。
++- **D3（合并 v0.1）**：R8 装配；P6 起 runs；P5 定稿 rubric。
++- **D4（迭代）**：P6 跑完 ≥3 轮、锁定 1 个失败案例；按 issue 只改自己文件 → v1.0；**用 v1.0 复跑该失败输入，记录前后对比**。
++- **D5（提交）**：**P6+P1 执行 v1.0 最终实跑**，R8 验收归档、汇编报告、跑合规清单，打 `final-submission`。
+ 
+-## D0 启动 Checklist
++## D0 Checklist
+ 
+-1. 全组确认 Set 9 与 input contract（见 DECISIONS.md，可多数否决换 Set 12）
+-2. 确认课程对 AI 辅助写作与披露的政策，写入 DECISIONS.md
+-3. 八人各切 `feat` 分支对号入座
+-4. 配对表张贴；约定每日 15 分钟站会
++1. 全组确认 DECISIONS v2（主题 Set 9、D-3 input contract、D-10 QA 接口）
++2. 确认课程 AI 披露政策，写入 DECISIONS
++3. 八人切分支对号入座；张贴配对表
+diff --git a/docs/compliance-checklist.md b/docs/compliance-checklist.md
+index 3a58a19..1bbbc67 100644
+--- a/docs/compliance-checklist.md
++++ b/docs/compliance-checklist.md
+@@ -1,30 +1,37 @@
+-# Compliance Checklist (Component D + Submission Structure)
++# Compliance Checklist (Component D + Submission Structure + Marking-Scheme Alignment)
+ 
+ > Owner: R1; executed by R8 at D5 with full re-verification. Any unchecked item blocks submission. References are to the assignment brief.
+ 
+ ## D. Technical Compliance (brief §11 D, 5 marks)
+-
+ - [ ] `SKILL.md` present at `skill/SKILL.md` and written in pure Markdown.
+-- [ ] Skill directory contains **only** `SKILL.md`, `references/`, `assets/` — no other directories or files.
+-- [ ] Nothing executable anywhere in the Skill: no Python/JavaScript/shell scripts, no binaries, no notebooks.
+-- [ ] No external tools, APIs, plugins, MCP servers, databases, web browsing, or retrieval systems required to run the Skill.
+-- [ ] No vendor-specific features: the Skill runs on any general-purpose instruction-following LLM of ≈70B parameters or fewer.
+-- [ ] Every resource needed to run the Skill is inside the submitted directory or the user input; a text-only LLM can use all assets (no image-only information).
+-- [ ] `tools/` contents and any helper scripts are excluded from the submission package.
++- [ ] Skill directory contains **only** `SKILL.md`, `references/`, `assets/`.
++- [ ] Nothing executable in the Skill: no scripts, binaries, notebooks.
++- [ ] No external tools, APIs, plugins, MCP servers, databases, web browsing, or retrieval systems required.
++- [ ] No vendor-specific features; runs on a general-purpose instruction-following LLM of ≈70B parameters or fewer.
++- [ ] All resources are inside the submitted directory or the user input; a text-only LLM can use every asset.
++- [ ] `tools/` contents excluded from the submission package.
+ 
+ ## Submission Structure (brief §9)
+-
+-- [ ] **Submission 1 — Report:** `report/main.md` contains Q1–Q7 with the exact question numbers; 2,500–4,000 words excluding the generated game; English.
+-- [ ] **Submission 2 — Skill directory:** complete `skill/` tree as specified above.
+-- [ ] **Submission 3 — Final input and game:** `final/input.md` complete; `final/generated-game/` produced by the submitted Skill's final version (tag `v1.0-skill`); no manual content rewrites (formatting and file-splitting allowed).
++- [ ] **Submission 1 — Report:** `report/main.md` contains Q1–Q7 with exact question numbers; 2,500–4,000 words excluding the generated game; English.
++- [ ] **Submission 2 — Skill directory:** complete `skill/` tree.
++- [ ] **Submission 3 — Final input and game:** `final/input.md` complete; `final/generated-game/` produced by the submitted Skill's final version (tag `v1.0-skill`); no manual content rewrites (formatting/file-splitting allowed).
+ - [ ] Final input uses the theme set declared in Q3 (Set 9).
+-- [ ] Generated game is a complete 4–6 player Jubensha-style game (overview, host guide, booklets, clues, solution, multiple endings).
++- [ ] Generated game is complete for 4–6 players: overview, host guide, booklets, clues, solution, multiple endings.
++
++## Multiple Endings (brief "Design Requirement: Multiple Endings"; protects B2/C)
++- [ ] Canonical schema contains F13 (endings `EN1..ENk` with triggers) and F14 (per-character objective-adjudication rules).
++- [ ] Host guide template has an Endings section giving the DM rules for: which ending occurred / which objectives achieved / which player(s) succeeded.
++- [ ] Endings branch on player decisions and objective outcomes without altering the fixed central truth.
+ 
+-## Integrity and Unseen-Test Guards
++## Executed Consistency Stage (brief §7.1, §11 A2)
++- [ ] `SKILL.md` contains a final QA stage that invokes every item of `references/consistency-checklist.md` by name and requires a PASS/FIX table as output (not a vague "be consistent").
++- [ ] Checklist items are executable: each states what to compare, the pass criterion, and the fix target.
++- [ ] Coverage spans all 15 A2 surfaces (truth, timing, method, locations, relationships, knowledge, boundaries, clue ownership, deliberate lies, red herrings, solution self-containment, booklet↔host-guide, booklet↔solution, theme consistency, ending adjudicability).
+ 
+-- [ ] No pre-written concrete story inside `skill/` (no named characters, places, or plots in `SKILL.md` or templates) — protects component C from "substantially the same" = 0.
+-- [ ] Input contract in Q7 matches D-3 of `DECISIONS.md` exactly (the teaching team builds the unseen input from it).
+-- [ ] `tests/` contains ≥3 inputs following the contract with meaningful variation (player count, setting, tone, difficulty) plus one difficult combination.
+-- [ ] `runs/` logs at least 3 runs; `docs/failure-analysis.md` documents at least one retained failure with the five-part analysis.
+-- [ ] All red herrings verified logically compatible with the true timeline (checked in the consistency stage).
+-- [ ] Character booklets cross-checked against host guide and final solution (no character knows what they could not know).
++## Integrity, Evaluation, and Portability
++- [ ] No pre-written concrete story inside `skill/` (protects component C).
++- [ ] Q7 input contract matches D-3 of `DECISIONS.md` exactly.
++- [ ] `tests/` contains ≥3 contract-valid inputs with meaningful variation; **every supported optional field varied at least once; ≥1 non-campus setting**.
++- [ ] `runs/` logs ≥3 runs, each with model name (≤70B) and input reference; **≥1 portability re-run with a second ≤70B model**.
++- [ ] `docs/failure-analysis.md` retains ≥1 failure with the five-part analysis, including an after-fix re-run of the same input with before/after comparison.
++- [ ] All red herrings verified logically compatible with the true timeline; no character knows what they could not know; booklets cross-checked against host guide and solution.
+diff --git a/report/q1-design-philosophy.md b/report/q1-design-philosophy.md
+new file mode 100644
+index 0000000..b47ad3a
+--- /dev/null
++++ b/report/q1-design-philosophy.md
+@@ -0,0 +1,8 @@
++---
++status: placeholder
++owner: P1
++---
++
++# q1-design-philosophy
++
++> Q1 design philosophy (450-600 words, English). Source material: skill/SKILL.md.
+diff --git a/report/q3-concept.md b/report/q3-concept.md
+new file mode 100644
+index 0000000..360c161
+--- /dev/null
++++ b/report/q3-concept.md
+@@ -0,0 +1,8 @@
++---
++status: placeholder
++owner: P4
++---
++
++# q3-concept
++
++> Q3 game concept and theme design (450-600 words, English). Source: docs/concept.md.
+diff --git a/report/q4-workflow.md b/report/q4-workflow.md
+new file mode 100644
+index 0000000..41d4e43
+--- /dev/null
++++ b/report/q4-workflow.md
+@@ -0,0 +1,8 @@
++---
++status: placeholder
++owner: P1
++---
++
++# q4-workflow
++
++> Q4 generation workflow with diagram (450-600 words, English). Source: skill/SKILL.md.
+diff --git a/report/q5-consistency.md b/report/q5-consistency.md
+new file mode 100644
+index 0000000..ee723f5
+--- /dev/null
++++ b/report/q5-consistency.md
+@@ -0,0 +1,8 @@
++---
++status: placeholder
++owner: P2
++---
++
++# q5-consistency
++
++> Q5 how consistency is maintained (450-600 words, English). Source: skill/references/*.md.
+-- 
+2.39.5
+

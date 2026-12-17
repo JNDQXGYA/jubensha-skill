@@ -1,7 +1,7 @@
 ---
 asset: canonical-facts-schema
 owner: P2
-version: 0.1
+version: 0.2
 status: active
 consumers:
   - skill/SKILL.md

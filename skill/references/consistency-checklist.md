@@ -1,7 +1,7 @@
 ---
 asset: consistency-checklist
 owner: P2
-version: 0.1
+version: 0.2
 status: active
 used-by: skill/SKILL.md (final stage)
 ---
