@@ -444,6 +444,8 @@ host guide      : title, player_count, input_echo[], central_truth, responsible_
                   responsible_party_type, affected_target, motive, method, incident_time,
                   incident_location, knowledge matrix, theme_anchor[], starting_situation,
                   stages[], clue release[], events[], endings[], winner_rule, settlement[]
+host release    : clue_id, available_at_stage, trigger_condition, delivery_form, accessible_to
+settlement      : character, objective_id, criterion, judged_at, achieved, supported_by
 clue cards      : clue_id, clue_name, carrier_type, observable_layer, available_at_stage,
                   trigger_condition, accessible_to, supports_fact, reliability, if_false,
                   is_red_herring, herring_compatibility, cross_check_with, fallback_clue_id,
@@ -478,21 +480,15 @@ P3's template-local fields are retained as written. Use the following sources an
 | `claimed_time`, `claimed_location`, `claimed_with`, `is_true`, `if_false_reason` in `alibi` | Use §4 and §5 to verify the claim, and §§7–8 for a registered false alibi. |
 | `player_seat`, `public_title`, `one_line_premise`; `playtime_minutes`, `difficulty`, `tone`, `setting`, `genre`, `supernatural` on the host cover | Use character order and public identity, opening public facts, and the input echo respectively. |
 | `essential` and `card_text` | Use §10. Keep `essential` with the DM metadata and send only the observation text to players. |
+| `delivery_form` in the clue release table | Presentation of `trigger_condition` (where the clue is placed / who says it); host-only, DM metadata. |
+| `settlement[]` fields (`character`, `criterion`, `judged_at`, `achieved`, `supported_by`) | Settlement record for each `OBJ`: `criterion` copies `success_criteria`, `judged_at` copies the objective's value, and `achieved` / `supported_by` cite the recorded evidence. |
 
-## 21. Decisions pending R1 review
+## 21. Resolved interface questions (recorded for P1 and P3)
 
-### A. D-10 labels for endings and objective adjudication
+### A. Endings and objective adjudication — resolved
 
-- **Current implementation** uses the §12 `END-nn` registry and §9 `OBJ-nn` registry. P3's host guide uses those IDs in `endings[]`, `settlement[]` and `winner_rule`; the booklet references the same objectives.
-- **Latest specification** names F13 for endings with `EN1..ENk` and F14 for per-character objective adjudication (DECISIONS v2 D-7 and D-10; WORKPLAN §3).
-- **Conflict** arises because the working `F-nn` namespace already holds facts, and a second per-ending ID would duplicate existing P3 references.
-- **Recommendation** treats F13 and F14 as specification labels for §12 and §9 respectively, with settlement linking both registries. Keep `END-nn` and `OBJ-nn` as the sole operational IDs.
-- **Impact** covers DECISIONS, WORKPLAN, P1's ending stage, P3's host guide and booklet, and the P2 references. R1 should ratify the mapping and update the normative wording before interface freeze.
+R1's v2.1 adjudication (DECISIONS Change Log #1) ratifies the section-ID system and retires the literal "F13/F14" labels. The operational IDs are the §12 `END-nn` registry and the §9 `OBJ-nn` registry, with `settlement[]` linking the two. D-10's intent — endings and objective adjudication frozen as canonical facts before prose — remains binding. No further action for P1 or P3 beyond using `END-nn` and `OBJ-nn`.
 
-### B. Canonical context at each generation stage
+### B. Canonical context at each generation stage — resolved
 
-- **Current implementation** uses a verbatim digest of up to 400 words at each stage, plus the required full registry sections. Final QA reads the complete CFT.
-- **Latest specification** in WORKPLAN §3 calls for a one-page full CFT re-pasted verbatim at every stage.
-- **Conflict** arises because compressing the full registries to one page or injecting all rows at every stage changes the context budget and can omit or crowd out needed evidence on smaller models.
-- **Recommendation** keeps the complete CFT authoritative, injects the verbatim digest and cited full registry sections for generation, and requires the full CFT for final QA. Refresh the digest after affected fact changes.
-- **Impact** covers P1's prompt assembly and context budget, P2 §16 and §19, and P6's later portability evaluation. R1 should align WORKPLAN with the approved policy. P1 should confirm which sections each stage receives. This proposal leaves the current handoff in use pending that decision.
+Current policy (WORKPLAN v3 §1.1, consistent with §19): Stage 1 fills the CFT using the full schema; every later stage re-injects the §16 digest plus the registry sections it cites; the final QA pass reads the complete CFT. The full CFT is authoritative throughout; the digest never replaces it. P1 should follow this handoff and need not wait for another R1 decision.
