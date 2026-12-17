@@ -1,3 +1,8 @@
-# test input 1
+## Test Input 1
 
-> 占位：P5 设计（玩家数/设定/基调/难度须有实质变化，含 1 个困难组合）。
+theme_items:
+- Running Track
+- Star Chart
+- Forgiveness
+
+players: 5
