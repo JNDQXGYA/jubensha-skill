@@ -1,7 +1,7 @@
 ---
 asset: consistency-checklist
 owner: P2
-version: 0.1
+version: 0.2
 status: active
 used-by: skill/SKILL.md (final stage)
 ---
@@ -223,7 +223,7 @@ P1: paste this block into the workflow as the final stage, after the solution is
 P1 integration points:
 
 - Confirm the final stage number and place the QA table before game output. Keep CFT, QA evidence and clue metadata in DM-facing material.
-- Pass the full CFT and the generated documents into the final stage. Confirm the generation-stage digest handoff after R1 resolves schema §21.
+- Pass the full CFT and the generated documents into the final stage. Use the digest handoff in schema §19/§21B: the §16 digest at every generation stage, the full CFT at final QA.
 - Preserve the P3 field names. Align the template instructions with §13: clue eligibility alone does not populate opening `known[]`, and observation is one of several valid knowledge sources. The host's full matrix stays DM-only; player copies carry only authorized entries and text.
 - Carry §12's fallback, priority and fixed winner rules into host §7. Ensure the DM records the observations and checkpoint results used in `settlement[]`.
 
