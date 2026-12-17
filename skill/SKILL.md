@@ -113,7 +113,7 @@ Reconstruct the timeline and truth from frozen facts. Trace each necessary premi
 
 Run references/consistency-checklist.md.
 
-Stage 7 implements the Checklist's provisional Stage C as a single QA stage. Apply its §6 block below to the current package, including every booklet, every card and the full clue registry. Section references in the block refer to the Checklist. Apply the input gate below alongside steps 3–7 before any release.
+Stage 7 implements the Checklist §6 QA handoff as a single QA stage. Apply the block below to the current package, including every booklet, every card and the full clue registry. Section references in the block refer to the Checklist. Apply the input gate below alongside steps 3–7 before any release.
 
 1. Read the full filled Canonical Facts Table (CFT), its digest and
    the rules in references/canonical-facts-schema.md.
@@ -134,7 +134,7 @@ Stage 7 implements the Checklist's provisional Stage C as a single QA stage. App
    affected documents and re-run related checks.
 6. Update the table after each re-run and carry forward unaffected PASS rows.
    After up to two repair rounds, if any FIX remains, simplify the design
-   within schema gates, regenerate from the affected stage and run K1–K17 again.
+   within the input constraints and schema gates, regenerate from the affected stage and run K1–K17 again.
 7. Output the final game only when all 17 rows are PASS. If any remains FIX,
    output the QA table with the unresolved evidence and actions.
 

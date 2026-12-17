@@ -10,38 +10,29 @@ owner: P1
 The workflow has eight stages. Each passes an explicit artefact to the next. The host receives the game only when consistency and input checks both pass.
 
 ```
-0 Input parsing and validation
-  | invalid --> request correction
-  | dependency missing or stale --> pause
+0 Validate input and dependencies
+  | invalid --> correct or pause
   v
-1 Canonical facts construction
-  | V1-V16 fail --> revise affected rows and revalidate at 1
-  | failure after retry --> report failed gates
-  | all pass --> freeze facts and digest
+1 Build CFT
+  | V1-V16 fail --> retry once, then stop on failure
   v
-2 Generation planning and fact allocation
-  |
+2 Allocate frozen facts
   v
-3 Character booklet generation
-  |
+3 Character booklets
   v
-4 Clue card generation
-  |
+4 Clue cards
   v
-5 Host guide generation
-  |
+5 Host guide
   v
-6 Final solution generation
-  | stages 2-6: local defect --> retry the affected stage
-  | stages 2-6: fact defect --> 1, then 2 and affected drafts
-  | exhausted drafting retry --> report failure
-  |
+6 Final solution
+  | 2-6 errors --> local retry or 1->2
+  | exhausted --> stop
   v
-7 Mandatory consistency QA (K1-K17 and input constraints)
-  | either fails --> repair by class --> recheck at 7
-  | FIX after two rounds --> simplify once, regenerate, recheck both fully
+7 K1-K17 and input constraints
+  | FIX --> repair and recheck (max twice)
+  | still FIX --> simplify once, regenerate, recheck all
   | unresolved --> report evidence and stop
-  | both pass --> deliver game
+  + both pass --> deliver game
 ```
 
 ### Validate and freeze
