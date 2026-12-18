@@ -1,86 +1,53 @@
-# 小组工作指引 v3（当前进度版）
+# 小组工作指引 v4（最终冲刺版 D4→D5）
 
-> 配套 `DECISIONS.md` v2.1（含 D-13 语言策略与两条 R1 裁决）。作业交付物一律英文（生成游戏正文依 D-13 同样为英文），本指引为中文。
-> 仓库状态基线：`main @ v0.1-skill`，已并入 R1 全部文件 + P2/P3/P4 首批交付 + `LHL-P2`（P2 第二轮修订）。
+> 基线：main @ b7f8fec。Skill 五件套接口闭环（schema 0.2 / checklist 0.3 / 模板 v0.2 对齐），全部报告稿就位（q1/q3/q4/q5），runs 与失败分析模板就位。
+> 本指引只覆盖剩余工作：P6 实跑、P7 两稿、R8 收尾。其余成员进入待命（仅当 P6 实测发现问题时按 issue 修订自己名下文件）。
 
-## 0. 进度快照（截至 v3）
+## 0. 成员完成度确认（R1 核验，2026-12 快照）
 
-| 交付块 | 状态 | 说明 |
+| 成员 | 交付物 | 状态 |
 |---|---|---|
-| R1 三件套 + DECISIONS v2.1 | ✅ 完成 | 待推送 WORKPLAN/裁决的最新 patch |
-| P2 schema v0.2 + checklist + q5 压缩稿（529 词） | ✅ 已合并（LHL-P2） | 字段 ID 体系经 R1 追认为正式接口 |
-| P3 三模板（对齐 schema v0.1） | ✅ 已合并 | 需在 P2 v0.2 上复核对齐状态 |
-| P4 concept + final/input + q3 稿 | ✅ 已合并 | **q3 稿 1184 词仍超标（预算 450–600），必须压缩** |
-| P1 `skill/SKILL.md` | ❌ **未开始（关键路径）** | Q1+Q4+结局树阶段+QA 终检，须引用 schema v0.2 与 checklist |
-| P5 评估方案 + rubric + 3 个测试输入 | ❌ 未开始 | 字段全覆盖矩阵（D-11） |
-| P6 runs 日志 + 失败分析 | ❌ 未开始 | 依赖 SKILL.md v0.1 可跑 |
-| P7 q2/q7 报告稿 | ❌ 未开始 | 各 450–600 词 |
-| R8 q6 成稿 + main 汇编 + final 验收 | ❌ 未开始 | 依赖 P6 素材 |
+| R1 | DECISIONS v2.1、glossary、compliance、WORKPLAN | ✅ 完成 |
+| P1 | SKILL.md（Stage 0–7，QA 调 K1–K17，死引用清零）、q1 595 词、q4 597 词 | ✅ 完成（D4 仅按需修订） |
+| P2 | schema 0.2、checklist 0.3（§6 已定名 Stage 7）、q5 615 词 | ✅ 完成（q5 超预算 15 词，交 R8 汇编时裁） |
+| P3 | 三模板（英文，aligned_with v0.2） | ✅ 完成 |
+| P4 | concept、final/input.md、q3 586 词 | ✅ 完成 |
+| P5 | evaluation-plan、rubric（B1–B6）、tests/input-1/2/3 | ✅ 完成 |
+| P6 | run-sop、log-template、failure-analysis 模板 | 🔶 模板完成，**实跑未开始（关键路径）** |
+| P7 | q2、q7 | ❌ **零进展（5 词占位）** |
+| R8 | q6、main 汇编、final 验收、合规、打包 | ⏳ 等 P6/P7 素材 |
 
-## 1. 关键路径（D3 之前必须解决）
+## 1. P6 实跑任务（最低合规：6 次生成）
 
-**P1 的 SKILL.md 是全局瓶颈**：P6 的测试、R8 的装配、Q6 的实证全部依赖它能跑。P1 写作时必须遵守：
+顺序与要求：
+1. **Run A/B/C**：用 `tests/input-1/2/3.md` 各跑一次（主模型 Llama-3.3-70B-Instruct），按 `runs/run-sop.md` 操作，每轮填一份 `runs/log-N.md`（输入哈希、模型、输出文件、按 rubric 的 B1–B6 初评）。
+2. **挑 1 个失败案例**：优先选"线索不可解 / 时间线矛盾 / 结局无法判定"这类好分析的。写 `docs/failure-analysis.md` 五段式（输入→现象→根因→改动→复验）。
+3. **一次小修订**：以 issue 形式通知对应 owner 改一处（不大改），改完打 `v1.0-skill`。
+4. **Run D（复验）**：重跑当初失败的输入，before/after 对比补进 failure-analysis。
+5. **Run E（最终）**：用 `final/input.md` 生成最终游戏，原样存 `final/generated-game/`（禁止手改内容，只允许排版/拆文件）。
 
-1. **事实先行**：Stage 0 解析 input → Stage 1 填 CFT（schema v0.2 全表原样重贴，§16 digest 每阶段重注入）→ 校验门（schema §17）→ 之后才允许生成任何成文段落。
-2. **结局树阶段**：END 节（结局 EN1..k + 触发条件 + 目标判定）必须在角色册之前冻结。
-3. **QA 终检**：末阶段按名调用 `references/consistency-checklist.md`，跑 K1–K17 四遍，输出 PASS/FIX 证据表；FIX 项按修复类别回改后重跑，直至全 PASS 才允许输出。
-4. **D-13 语言声明**：SKILL.md 显式写明——Skill 全英文（含模板），输入任意语言均可解析，输出游戏为英文，字段名与 CFT ID 不翻译。
-5. **零故事预设**：SKILL.md 与所有模板不得出现具体人名/地名/情节。
+DoD：runs 下 ≥4 份日志（A/B/C/D 或 E）、failure-analysis 五段齐全含复验对比、generated-game 完整（overview/host guide/booklets/clues/solution/endings）。
 
-## 2. 各人下一步任务与验收标准
+## 2. P7 报告任务（今天就能交，零依赖）
 
-### P1（Skill 主控）— 最高优先级
-- **产物**：`skill/SKILL.md` 完整稿 + `report/q1-design-philosophy.md`（450–600 词）+ `report/q4-workflow.md`（450–600 词，含流程图）。
-- **DoD**：含 D-2 四条铁律的操作化；每 stage 写明输入/输出/携带信息；QA 阶段原文引用 checklist；一个从未见过本组故事的人拿 SKILL.md 就能驱动 ≤70B 模型分步生成。
+- `report/q2-fun.md`（450–600 词）：≥6 个乐趣机制（不对称信息、红鲱鱼、个人目标冲突、分阶段揭示、指控与辩护、可反转的错误假设），每个都写到"Skill 的哪个 stage/模板字段反复制造它"，不许只夸成品故事。
+- `report/q7-usage.md`（450–600 词）：目录结构、必填/可选字段表（与 DECISIONS D-3 逐字一致）、默认行为、一个完整示例输入、预期输出结构、已知限制、不支持输入。判据：教学团队不看别处就能跑。
 
-### P2（一致性内核）— 本轮已交付，余两件事
-- ① 把 schema v0.2 的改动点同步给 P3（模板对齐状态复核：v0.2 对 K/U/I 语法、enum、END 节的修改是否要求模板跟着动）；
-- ② 给 P1 的 QA 接入文本做最终确认（checklist §1 的 "How to run the pass" 是否可直接粘贴进 SKILL.md 末阶段）。
-- **DoD**：P1 的 SKILL.md 合并后，K1–K17 每条都能在流程中找到对应调用点。
+## 3. R8 收尾任务（P6/P7 交付后启动）
 
-### P3（模板工程师）— 一件待办
-- 复核三模板与 schema v0.2 的字段对齐（v0.1→v0.2 差异见 LHL-P2 提交）；确认 host guide 的 `endings[]` 表与 END 节字段逐字一致。
-- **DoD**：模板 front matter 的 `aligned_with` 声明更新为 v0.2；无字段名漂移。
+1. 汇编 `report/main.md`：按锚点编入 q1–q7；**总词数控制 2,500–4,000**——当前四稿合计 2393 词 + q2/q7 约 1100 + q6 约 800 ≈ 4300，需裁 ~300–400 词：q5 裁 15 词至 600，q6 封顶 800，其余在 q4/q3 各裁 50–100 词（不动论证，砍修辞与重复）。
+2. `report/q6-evaluation.md`（700–900 词）：用 P6 素材写评估——测试矩阵（3 输入的字段覆盖表）、rubric 得分、失败案例分析摘要、迭代过程（design→test→analyse→revise→re-test）。
+3. 验收 `final/`：核对 generated-game 完整性对照 compliance 清单"Submission 3"块。
+4. 终检 `docs/compliance-checklist.md` 全绿；打包 `submission/`（report + skill/ + final/）；打 `final-submission` tag。
 
-### P4（概念设计师）— 一件硬待办
-- **把 `report/q3-concept.md` 从 1184 词压到 450–600 词**（保留八要素，砍修辞和重复论证；映射表只留结论列）。
-- `docs/concept.md` 与 `final/input.md` 内容保持不动（质量已达标）。
-- **DoD**：词数达标且八要素齐全。
+## 4. 全员通用收尾项
 
-### P5（评估设计师）— 从零启动
-- **产物**：`docs/evaluation-plan.md` + `docs/rubric.md`（B1–B6 逐条量化，每条给出 0/半/满三档判据）+ `tests/input-1/2/3.md`。
-- **字段覆盖矩阵（D-11 硬要求）**：3 个输入合起来让每个可选字段（setting/genre/tone/difficulty/supernatural/playtime/forbidden/special）至少变一次；≥1 组非校园设定（参考 brief unseen 示例的 overnight ferry 思路）；含 1 个困难组合（如 4 人+hard+多 forbidden）。主模型 Llama-3.3-70B-Instruct，另加 1 个 ≤70B 模型做 portability。
+- 删除已合并远程分支：`git push origin --delete feat/p1-skill-workflow feat/p2-v02-sync feat/p2-qa-stage7-sync feat/p4-q3-compress feat/p5-evaluation-plan feat/p6-run-kit`。
+- 交付物语言终查：`grep -rP "[\x{4e00}-\x{9fff}]" skill report final` 应为零输出（管理文档除外）。
+- 任何人 D4 修订只改自己名下文件；接口变更仍走 issue → R1。
 
-### P6（测试与失败分析）— 等 SKILL.md，先做准备
-- 现在就能做：建 `runs/` 运行 SOP（环境、模型端点、记录模板：input 哈希/模型/输出路径/初评分）。
-- SKILL.md v0.1 一合并立即：跑 3 个输入 → 按 rubric 初评 → 锁定 1 个失败案例 → 五段式分析；v1.0 修订后**复跑同一失败输入记 before/after**。
+## 5. 倒计时建议
 
-### P7（报告写作）— 可并行启动
-- **产物**：`report/q2-fun.md`（≥6 个乐趣机制，每个都落到工作流/模板的具体设计点，写"Skill 如何反复制造"）+ `report/q7-usage.md`（目录结构/字段表/默认值/完整示例输入/限制/不支持输入——教学团队不看别处就能跑）。
-
-### R8（装配与合规）— D3 后进入活跃期
-- 合并 LHL-P2 后复核文件完整性；P6 素材齐后写 `report/q6-evaluation.md`（700–900 词）；D5 验收 P6+P1 的 v1.0 实跑、汇编 main.md、跑 compliance 清单、打包。
-
-### R1（架构师，即你）— 本轮待办
-- ① 推送 DECISIONS v2.1 增补 patch（本文件 + 两条裁决）；② 合并 LHL-P2；③ 删除三个已合并远程分支；④ 盯 P4 压词、P1 开工。
-
-## 3. 节奏（修订版）
-
-- **D3a（现在）**：R1 推 patch + 合 LHL-P2；P1 动笔 SKILL.md；P4 压词；P5 起评估稿；P7 起 q2/q7。
-- **D3b（SKILL.md 初稿后）**：R8 合入 → tag `v0.1-skill` 前进；P3 复核模板对齐；P6 起 runs。
-- **D4**：≥3 轮测试 + 失败分析 → issue 驱动修订（只改自己文件）→ v1.0 → 同输入复跑对比。
-- **D5**：P6+P1 执行最终实跑；R8 验收、汇编、合规、打包 `submission/`；终审；`final-submission` tag。
-
-## 4. 规约重申（防返工）
-
-- 只写自己名下文件；接口（路径/schema 字段/锚点）已冻结，改动走 issue → R1。
-- `skill/` 零可执行内容；脚本只进 `tools/` 且不进提交包。
-- 合并唯一负责人 R8；日常合并命令一律带 `--no-edit`。
-- 站会三句：改了哪个名下文件 / 有无接口变更 / 是否被阻塞。
-
-## 5. 每人开工自查（照抄执行）
-
-- [ ] 我名下文件与 DECISIONS v2.1（尤其 D-9 词数、D-10 接口、D-13 语言）一致吗？
-- [ ] 我引用的 schema 版本是 v0.2 吗？（P1/P3 重点）
-- [ ] 我的交付物达到 §2 的 DoD 了吗？
-- [ ] 我要改接口吗？是→先开 issue，否→继续。
+- T+0～1 天：P7 交稿 + P6 跑完 A/B/C；
+- T+2 天：失败分析 + 小修订 + v1.0 + Run D/E；
+- T+3 天：R8 汇编终检打包，全员 30 分钟终审后提交。
