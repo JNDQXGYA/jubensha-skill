@@ -202,6 +202,7 @@ Rules:
 - `reliability = deliberately_false` requires a named fabricator, an `L` row, and at least one clue in `cross_check_with` that can expose it.
 - `reliability = incomplete` or `misleading` requires `cross_check_with`.
 - `available_at_stage`, `trigger_condition` and `accessible_to` define the opportunity to obtain a clue. The DM records actual receipt separately in the play record.
+- Location lock: every `trigger_condition` and `observable_layer` that names where a clue object or record is found must match the object's current location in the `EV` or `GF` rows. If an object is moved, record the move as its own `EV` row and make every affected clue cite the post-move location; otherwise the object has exactly one location.
 - `is_red_herring = yes` requires a concrete `herring_compatibility`; "it is misleading" is not an answer.
 - `observable_layer` contains only what can be seen, heard, read or touched. No causation, no judgment, no emotion words.
 - The clue card's `card_text` is generated later and must be a restatement of `observable_layer` **only**.
