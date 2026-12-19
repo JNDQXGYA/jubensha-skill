@@ -47,12 +47,12 @@ Stage 2 maps facts to documents and audiences, identifies the evidence the solut
 
 Stage 3 fills the booklet template once per player from that player's opening knowledge, secrets and objectives. Stage 4 fills the clue template and separates observation text from DM metadata. Stage 5 fills the host template, including the briefing, release schedule and settlement rules. Stage 6 writes the solution from obtainable evidence. A defective plan or draft gets one local correction per stage. Across Stages 2–6, a fact defect can send the flow back to Stage 1 once. After revalidation, Stage 2 is repeated and dependent drafts are regenerated.
 
-The host records actual clue receipts and objective evidence during play. QA checks the recording instructions in advance.
+
 
 ### Review and deliver
 
 Stage 7 reads the complete CFT, digest, Checklist and all drafts. Checklist section 6 requires four batches covering K1–K17, each check with its own PASS or FIX and supporting evidence. The Input Constraint Map records evidence from the game for each requirement and default. Both reviews share two repair rounds.
 
-Class A repairs document errors and repeats failed and related checks. Class B corrects canonical facts, revalidates gates, refreshes the digest, regenerates dependent drafts and repeats all checks. Class C preserves verified lies and checks their exposure paths. Class D supplies missing facts, updates dependencies and repeats affected checks. Each round combines recheck scopes and verifies the map again. Persistent failures trigger one constrained simplification, regeneration and full review.
+Class A repairs document errors and repeats failed and related checks. Class B corrects canonical facts, revalidates gates, refreshes the digest, regenerates dependent drafts and repeats all checks. Class C preserves verified lies and checks their exposure paths. Class D supplies missing facts, updates dependencies and repeats affected checks.  Persistent failures trigger one constrained simplification, regeneration and full review.
 
 An unresolved failure produces the QA evidence and stops the run. When all checks pass, the host receives the validated English guide, booklets, clue cards and solution. The CFT, digest and QA evidence stay with the host's run records. Players receive their own materials and clues as they are released.

@@ -7,11 +7,11 @@ owner: P1
 
 ### Design Philosophy
 
-The Skill turns a structured request into a game that four to six people can play with a host. It aims to give each player a reason to act, enough evidence to investigate, and a personal outcome they can understand. Those goals shape the design more than any particular mystery premise. A host should be able to run the game from its materials, and a different valid input should lead to a different case.
+The Skill turns a structured request into a game that four to six people can play with a host. It aims to give each player a reason to act, enough evidence to investigate, and a personal outcome they can understand.  A host should be able to run the game from its materials, and a different valid input should lead to a different case.
 
 ### One source of facts
 
-The Canonical Facts Table (CFT) is built before the narrative. It fixes what happened, who could have observed it and what evidence survives. These decisions affect several documents at once. A change to the incident time, for example, can invalidate an alibi, a clue timestamp and the solution's explanation. A shared table with stable identifiers gives the model a place to resolve those dependencies before drafting. It also lets a reviewer trace a disputed statement to a specific record.
+The Canonical Facts Table (CFT) is built before the narrative. It fixes what happened, who could have observed it and what evidence survives. These decisions affect several documents at once. A change to the incident time, for example, can invalidate an alibi, a clue timestamp and the solution's explanation. A shared table with stable identifiers gives the model a place to resolve those dependencies before drafting. 
 
 The Skill controls the order of work. The schema defines the facts and validation gates, the checklist defines the final comparisons and repairs, and the templates define how information is presented to the host and players. A compatibility check catches missing rules or fields before generation starts. This division lets each document serve its audience while drawing from the same source, and leaves one place to update a shared rule when a review identifies a design defect.
 
@@ -25,6 +25,6 @@ The ending tree and personal objectives are fixed before any booklet is written.
 
 ### Portability and unseen inputs
 
-Each drafting stage receives the verbatim Facts Digest, the relevant registry records and any template it needs. This limits how much context a general-purpose instruction model of approximately 70B parameters or fewer must reconcile at once. Final QA compares the drafts with the full CFT. A separate input check requires evidence for each constraint because even a consistent game can violate a user exclusion. Model runs are still needed to evaluate this design.
+Each drafting stage receives the verbatim Facts Digest, the relevant registry records and any template it needs. This limits how much context a general-purpose instruction model of approximately 70B parameters or fewer must reconcile at once. Final QA compares the drafts with the full CFT. A separate input check requires evidence for each constraint because even a consistent game can violate a user exclusion. 
 
-The Skill accepts input in any language and uses English for the game and its QA evidence. Stable field names and identifiers link each output to the same records. For an unseen input, the Skill builds a fresh CFT from the supplied setting and constraints. The three theme items stay fixed, while the case, people and routes to evidence are designed afresh.
+The Skill accepts input in any language and uses English for the game and its QA evidence.  For an unseen input, the Skill builds a fresh CFT from the supplied setting and constraints. The three theme items stay fixed, while the case, people and routes to evidence are designed afresh.

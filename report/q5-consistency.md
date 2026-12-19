@@ -12,7 +12,7 @@ The incident time anchors alibis, timestamps and the solution. Backstory events 
 
 The knowledge matrix records what each character knows at the start, what they do not know and what they could infer. Known facts need a valid source, unknown facts need a reason, and inferences need an evidence chain. Later updates follow recorded observations, clue receipts or disclosures. Being eligible for a clue establishes an opportunity to obtain it. The host guide holds the complete matrix, while booklets expose only each player's permitted information, which enforces the information boundary.
 
-The deception register links each intentional falsehood to its speaker, the fact it contradicts and an obtainable clue that exposes it. A character can know the claim while remaining unaware of the truth. Red herrings record the mistaken inference they invite and explain how the observations fit the real timeline. Card text presents the observations and leaves interpretation to the players.
+The deception register links each intentional falsehood to its speaker, the fact it contradicts and an obtainable clue that exposes it.  Red herrings record the mistaken inference they invite and explain how the observations fit the real timeline. Card text presents the observations and leaves interpretation to the players.
 
 ### Ending and objective adjudication
 
@@ -20,7 +20,7 @@ Every ending preserves the same case facts. The host selects an ending from reco
 
 ### Evidence, repair and new inputs
 
-The final checklist maps 17 checks to the 15 A2 dimensions. Each PASS or FIX cites the relevant CFT records and document sections. Missing evidence earns FIX. Booklets are also checked against each other: every relationship must appear in both booklets, and every secret one booklet relies on must be recorded in its holder's material. For example, the release check matches the same clue ID across the CFT, host schedule and cards, then checks that any booklet claiming receipt has a valid source. All 17 rows must pass before output.
+The final checklist maps 17 checks to the 15 A2 dimensions. Each PASS or FIX cites the relevant CFT records and document sections. Missing evidence earns FIX. Booklets are also checked against each other: every relationship must appear in both booklets, and every secret one booklet relies on must be recorded in its holder's material.  All 17 rows must pass before output.
 
 Repair scope follows the source of the problem. Class A repairs document drift and repeats failed and related checks. Class B corrects inconsistent facts, regenerates all dependent documents and repeats the full checklist. Class C verifies registered deception and its exposure path while preserving the intentional claim. Class D adds missing facts, updates dependent tables and documents, and repeats affected checks.
 

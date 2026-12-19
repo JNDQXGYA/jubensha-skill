@@ -21,7 +21,7 @@ skill/assets/clue-card-template.md
 skill/assets/host-guide-template.md
 ```
 
-End with one input as shown below. For another game, start fresh and vary the supported fields within Set 9.
+End with one input as shown below. 
 
 ### Input contract
 

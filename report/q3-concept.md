@@ -4,7 +4,7 @@
 
 ### Proposed title
 
-**Lane Eight** (《第八道》). Lane eight is the outermost lane: given to the runner nobody expects to win.
+**Lane Eight**. Lane eight is the outermost lane: given to the runner nobody expects to win.
 
 ### Setting
 
@@ -16,9 +16,9 @@ Campus mystery with an emotional core: a fair-play reconstruction puzzle about w
 
 ### Central premise
 
-One year ago, the night before the meet, the school's fastest sprinter — anchor of the 4×100 m relay and the only student in a decade with a realistic provincial-team recommendation — was found at the far end of the track with a shattered knee. The official record says she slipped on wet cinders, alone. She left before term ended and never returned.
+One year ago, the night before the meet, the school's fastest sprinterwas found at the far end of the track with a shattered knee. The official record says she slipped on wet cinders, alone. She left before term ended and never returned.
 
-This year, packing the observatory, the club's outgoing president finds a star chart drafted on a scale plan of the running track — a plan the grounds office had discarded. In its margin sit observations dated to the night of the incident, recording something the official account says could not have been there. The five players were closest to that night and furthest from ever being asked.
+This year, packing the observatory, the club's outgoing president finds a star chart drafted on a scale plan of the running track. In its margin sit observations dated to the night of the incident, recording something the official account says could not have been there. The five players were closest to that night and furthest from ever being asked.
 
 ### Tone
 

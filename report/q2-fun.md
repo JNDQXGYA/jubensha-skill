@@ -6,7 +6,7 @@ Suppose a player can clear a suspect by revealing a private conversation. The sa
 
 ### Asymmetric information gives players a reason to talk
 
-Stage 1 designs an evidence route that requires an exchange between players. Stage 3 uses the opening knowledge matrix to separate `known[]`, `unknown[]` and `knowable_by_inference[]` in each booklet. A witness might recognise a voice while someone else can place the speaker at a particular time. The booklet template requires a concrete `reasons_to_interact[]` entry for every other character. Even a player with a small piece of evidence has someone to approach and a reason to start the conversation.
+Stage 1 designs an evidence route that requires an exchange between players. Stage 3 uses the opening knowledge matrix to separate `known[]`, `unknown[]` and `knowable_by_inference[]` in each booklet.  The booklet template requires a concrete `reasons_to_interact[]` entry for every other character. Even a player with a small piece of evidence has someone to approach and a reason to start the conversation.
 
 ### Conflicting objectives make disclosure a choice
 
@@ -26,4 +26,4 @@ Stage 3 distinguishes hearing a claim from knowing it is true. A player can chal
 
 ### Revising a theory rewards attention
 
-A recorded time might initially look like proof of arrival. A second record could reveal that the time marks departure. Stage 4 requires `cross_check_with` for incomplete or misleading clues. Stage 6 explains how obtainable evidence resolves the mistake. Players get the satisfaction of correcting their own theory by returning to a detail they already had. Each new case supplies its own evidence and relationships, so the same design can reward a different discovery on the next run.
+A recorded time might initially look like proof of arrival. A second record could reveal that the time marks departure. Stage 4 requires `cross_check_with` for incomplete or misleading clues. Stage 6 explains how obtainable evidence resolves the mistake. Players get the satisfaction of correcting their own theory by returning to a detail they already had. 
